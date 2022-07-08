@@ -230,11 +230,14 @@ The following builtin functions are provided by the language runtime.
 ### Symbolic 
 
  * `gensym` (returns new symbol)
+ * `str2sym`
+ * `sym2str`
 
 ### Printing
 
  * `println`
  * `print`
+ * `printf`
 
 ### Array Functions
 
@@ -393,6 +396,6 @@ characters in a string.
 (defn user-define-function [arg] (+ arg 1))
 
 (assert (= 2 (user-define-function 1)))
-(alias 'udf 'user-define-function)
+(alias udf user-define-function)
 (assert (= 2 (udf 1)))
 ```
