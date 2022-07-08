@@ -16,6 +16,7 @@ The following are different kinds of literal syntax for these atoms.
 1.3e20 ; a float in scientific notation
 #c ; the character 'c'
 #\n ; the newline character
+#\' ; the single quote character
 "asdfsd" ; a string
 asdfsd ; a symbol
 true ; the "true" boolean
@@ -348,6 +349,13 @@ characters in a string.
 * `defmac` defines a macro. Macros use function syntax, with arguments in [] an array.
 * vargs after `&` support, for example the range macro is defined as:
 
+```
+(defmac when [predicate & body]
+  `(cond ~predicate
+      (begin
+        ~@body) '()))
+```
+
 * `` ` `` is the syntax-quote shortcut (e.g. backtick).
 * `~` is unquote. Use (quote ~sym) to capture the actual symbol name used in the argument (as above in the range example).
 * `~@` is splicing-unquote. 
@@ -374,3 +382,17 @@ characters in a string.
 * `str/trim-space` like golang's `strings.TrimSpace`
 * `str/trim-suffix` like golang's `strings.TrimSuffix`
 * `str/upper` transform all to uppercase
+
+### Core Utils Functions
+
+> should import core utils extension
+
+* `alias` add alias for a function
+
+```clojure
+(defn user-define-function [arg] (+ arg 1))
+
+(assert (= 2 (user-define-function 1)))
+(alias 'udf 'user-define-function)
+(assert (= 2 (udf 1)))
+```
