@@ -386,6 +386,42 @@ characters in a string.
 * `str/trim-suffix` like golang's `strings.TrimSuffix`
 * `str/upper` transform all to uppercase
 
+### JSON Functions
+
+> should import json extension first
+
+* `json/stringify` transform s-expression to json
+
+mapping rules:
+
+| S-expr | JSON |
+| ---- | ----   |
+| integer  | interger |
+| float | float |
+| string | string |
+| symbol | string |
+| () | null |
+| array | array |
+| list | array |
+| hash | object |
+| bool | bool |
+| char | integer value of char |
+| function | - |
+
+* `json/parse` parse string to s-expression
+
+mapping rules:
+
+| JSON | S-expr |
+| ---- | ----   |
+| integer  | interger |
+| float | float |
+| string | string |
+| null | () |
+| array | array |
+| object | hash |
+| bool | bool |
+
 ### Core Utils Functions
 
 > should import core utils extension
