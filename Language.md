@@ -449,15 +449,3 @@ mapping rules:
 (add2 1) ; returns 101
 (add2 3) ; returns 103
 ```
-
-* `currying1` transform a normal function to currying function only with first argument
-
-```clojure
-(currying1 function first_argument)
-```
-
-```clojure
-(def add2 (currying1 (fn [a b] (+ a b)) 2))
-(add2 1) ; returns 3
-(add2 3) ; returns 5
-```
