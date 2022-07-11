@@ -435,3 +435,13 @@ mapping rules:
 (alias udf user-define-function)
 (assert (= 2 (udf 1)))
 ```
+
+* `currying` transform a normal function to currying function
+
+```clojure
+(def add3 
+  ((currying (fn [a b] (+ a b)) 2) 100)
+  )
+(add3 1) ; returns 101
+(add3 3) ; returns 103
+```
