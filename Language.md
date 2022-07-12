@@ -21,6 +21,7 @@ The following are different kinds of literal syntax for these atoms.
 asdfsd ; a symbol
 true ; the "true" boolean
 false ; the "false" boolean
+0B676c69737020697320636f6f6c ; byte stream
 ```
 
 Note that semicolons are used for single-line comments. The syntax for symbols
@@ -363,6 +364,13 @@ characters in a string.
 * `~` is unquote. Use (quote ~sym) to capture the actual symbol name used in the argument (as above in the range example).
 * `~@` is splicing-unquote. 
 * `macexpand` given an expression, returns the quoted expansion without running it. Useful for debugging macros.
+
+### Bytes Functions
+
+* `str2bytes` convert string to byte stream
+* `bytes2str` convert byte stream to string
+* `base64str2bytes` convert a base64 string to byte stream
+* `bytes2base64str` convert byte stream to base64 encoded string
 
 ### String Functions
 
