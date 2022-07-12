@@ -369,8 +369,8 @@ characters in a string.
 
 * `str2bytes` convert string to byte stream
 * `bytes2str` convert byte stream to string
-* `base64str2bytes` convert a base64 string to byte stream
-* `bytes2base64str` convert byte stream to base64 encoded string
+* `base64/decode` convert a base64 string to byte stream
+* `base64/encode` convert byte stream to base64 encoded string
 
 ### String Functions
 
