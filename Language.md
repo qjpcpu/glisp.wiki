@@ -21,7 +21,7 @@ The following are different kinds of literal syntax for these atoms.
 asdfsd ; a symbol
 true ; the "true" boolean
 false ; the "false" boolean
-0B676c69737020697320636f6f6c ; byte stream
+0B676c69737020697320636f6f6c ; byte stream start with 0B
 ```
 
 Note that semicolons are used for single-line comments. The syntax for symbols
@@ -367,10 +367,9 @@ characters in a string.
 
 ### Bytes Functions
 
-* `str2bytes` convert string to byte stream
 * `bytes2str` convert byte stream to string
-* `base64/decode` convert a base64 string to byte stream
-* `base64/encode` convert byte stream to base64 encoded string
+* `base64/decode` convert a base64 string to byte stream (need base64 extension)
+* `base64/encode` convert byte stream to base64 encoded string (need base64 extension)
 
 ### String Functions
 
@@ -393,6 +392,9 @@ characters in a string.
 * `str/trim-space` like golang's `strings.TrimSpace`
 * `str/trim-suffix` like golang's `strings.TrimSuffix`
 * `str/upper` transform all to uppercase
+* `str2int` convert string to integer
+* `str2float` convert string to float
+* `str2bytes` convert string to byte stream
 
 ### JSON Functions
 
@@ -431,6 +433,15 @@ mapping rules:
 | array | array |
 | object | hash |
 | bool | bool |
+
+### Testing Functions
+
+* `assert` pass when condition is true, otherwise thow exception
+
+```clojure
+(assert (> 2 1)) ;; ok
+(assert (> 1 2)) ;; throw exception
+```
 
 ### Core Utils Functions
 
