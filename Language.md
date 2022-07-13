@@ -231,13 +231,13 @@ The following builtin functions are provided by the language runtime.
 ### Symbolic 
 
  * `gensym` (returns new symbol)
- * `str2sym`
- * `sym2str`
+ * `str2sym` convert string to symbol
+ * `sym2str` convert symbol to string
 
 ### Printing
 
- * `println`
- * `print`
+ * `println` like golang's `fmt.Println`
+ * `print` like golang's `fmt.Print`
  * `printf` like golang's `fmt.Printf`
 
 ### Array Functions
@@ -413,6 +413,8 @@ characters of a string instead of elements of a list.
 (slice "abcd" 1 3) ; returns "bc"
 ```
 
+* `str` show s-expr form of anything
+
 > should import string extension first
 
 * `str/contains?` like golang's `strings.Contains`
@@ -432,7 +434,7 @@ characters of a string instead of elements of a list.
 * `str/trim-space` like golang's `strings.TrimSpace`
 * `str/trim-suffix` like golang's `strings.TrimSuffix`
 * `str/upper` transform all to uppercase
-* `str2int` convert string to integer
+* `str2int` or `str2float` convert string to integer/float
 * `str2float` convert string to float
 * `str2bytes` convert string to byte stream
 
