@@ -302,7 +302,7 @@ arrays.
 (cdr '(1 . 2)) ; returns 2
 ```
 
-* `concate` two list 
+* `concat` two list 
 
 ```clojure
 (concat '(1 2) '(4 5))  ; returns '(1 2 4 5)
@@ -344,10 +344,10 @@ The `hdel!` function takes a hash and a key and deletes the given key from the h
 (hdel! h 'a) ; h is now {'b 2}
 ```
 
-The `exist?` function tells whether an element exists
+The `exist?` function tells whether a key exist in hash
 
 ```clojure
-(exist? ["a" "b"] "a") ; returns true
+(exist? {"a" "b"} "a") ; returns true
 ```
 
 ### Generic Container Operations
