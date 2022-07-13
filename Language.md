@@ -275,22 +275,45 @@ The `exist?` function tells whether an element exists
 (exist? ["a" "b"] "a") ; returns true
 ```
 
+The `slice` function get a sub range of array
+
+```clojure
+(slice [1 2 3 4] 1 3)  ; returns [2 3]
+```
+
 ### List Functions
 
 The `list`, `cons`, `car`, and `cdr` functions operate the same as in
 other LISP dialects. Note, however, that `car` and `cdr` can also work on
 arrays.
 
-The `exist?` function tells whether an element exists
+* `cons` make a cons cell
+
+```clojure
+(cons 1 2)  ; returns (1 . 2)
+(cons 1 '(2 3))  ; returns '(1 2 3)
+```
+
+* `car` and `cdr`
+
+```clojure
+(car '(1 2 3)) ; returns 1
+(cdr '(1 2 3)) ; returns '(2 3)
+(cdr '(1 . 2)) ; returns 2
+```
+
+* `concate` two list 
+
+```clojure
+(concat '(1 2) '(4 5))  ; returns '(1 2 4 5)
+```
+
+* `exist?` function tells whether an element exists
 
 ```clojure
 (exist? ["a" "b"] "a") ; returns true
 ```
 
-### String Functions
-
-The `sget` function is similar to the `aget` function, except it operates on
-characters of a string instead of elements of a list.
 
 ### Hashmap functions
 
@@ -372,6 +395,23 @@ characters in a string.
 * `base64/encode` convert byte stream to base64 encoded string (need base64 extension)
 
 ### String Functions
+
+* `sget`
+
+The `sget` function is similar to the `aget` function, except it operates on
+characters of a string instead of elements of a list.
+
+* `append` char to string
+
+```clojure
+(append "ab" #c) ; returns "abc"
+```
+
+* `slice` return a sub range of string
+
+```clojure
+(slice "abcd" 1 3) ; returns "bc"
+```
 
 > should import string extension first
 
@@ -469,4 +509,14 @@ mapping rules:
   )
 (add2 1) ; returns 101
 (add2 3) ; returns 103
+```
+
+### High Order Functions
+
+* `map` apply a function to each element of list/array
+
+```clojure
+;;; add3 is a function (fn [a] (+ 3 a))
+(map add3 '(1 2 3)) ; returns '(4 5 6)
+(map add3 [1 2 3])   ; returns [4 5 6]
 ```
