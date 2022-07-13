@@ -2,7 +2,7 @@
 
 ### Atoms
 
-GLISP has six types of Atoms: ints, floats, strings, chars, bools, and symbols.
+GLISP has six types of Atoms: ints, floats, strings, chars, bools, bytes, and symbols.
 The following are different kinds of literal syntax for these atoms.
 
 ```clojure
@@ -226,7 +226,7 @@ The following builtin functions are provided by the language runtime.
  * `string?`
  * `symbol?`
  * `hash?`
- * typestr (returns symbol,string,array,bool,char,float,function,hash,int,list)
+ * `typestr` (returns symbol,string,array,bool,char,float,function,hash,int,list,bytes)
 
 ### Symbolic 
 
@@ -238,7 +238,7 @@ The following builtin functions are provided by the language runtime.
 
  * `println`
  * `print`
- * `printf`
+ * `printf` like golang's `fmt.Printf`
 
 ### Array Functions
 
@@ -399,6 +399,7 @@ characters in a string.
 > should import json extension first
 
 * `json/stringify` transform s-expression to json
+* `json/parse` parse json string to hash/array
 
 mapping rules:
 
@@ -410,6 +411,7 @@ mapping rules:
 | symbol | string |
 | () | null |
 | array | array |
+| bytes | base64 encoded string(same as golang's json.Marshal) |
 | list | array |
 | hash | object |
 | bool | bool |
