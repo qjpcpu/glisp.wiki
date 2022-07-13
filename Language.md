@@ -407,7 +407,7 @@ mapping rules:
 
 | S-expr | JSON |
 | ---- | ----   |
-| integer  | interger |
+| integer  | integer |
 | float | float |
 | string | string |
 | symbol | string |
@@ -426,7 +426,7 @@ mapping rules:
 
 | JSON | S-expr |
 | ---- | ----   |
-| integer  | interger |
+| integer  | integer |
 | float | float |
 | string | string |
 | null | () |
