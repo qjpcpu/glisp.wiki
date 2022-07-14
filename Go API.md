@@ -1,10 +1,10 @@
 ## Running GLISP in Go
 
-An instance of the GLISP interpreter is represented by a `Glisp` struct.
-You can create one using the `NewGlisp` function.
+An instance of the GLISP interpreter is represented by a `Environment` struct.
+You can create one using the `New` function.
 
 ```go
-env := glisp.NewGlisp()
+env := glisp.New()
 ```
 
 To add code to the environment, you will need to call any of the three
@@ -57,7 +57,7 @@ The four which are special are `SexpSymbol`, `SexpPair`, `SexpHash`, and `SexpFu
 
 A GLISP symbol contains a name and a number. Two symbols created with the same
 name in the same environment are guaranteed to have the same number.
-In Go, symbols must be created using the `MakeSymbol` method of the `Glisp` struct.
+In Go, symbols must be created using the `MakeSymbol` method of the `Environment` struct.
 
 ```go
 sym1 := env.MakeSymbol("foo")
@@ -122,7 +122,7 @@ You can write functions in Go to be called by LISP code. Your function must
 have a signature like the following.
 
 ```go
-func Function(env *glisp.Glisp, name string, args []glisp.Sexp) (glisp.Sexp, error) {
+func Function(env *glisp.Environment, name string, args []glisp.Sexp) (glisp.Sexp, error) {
     // ...
 }
 ```
