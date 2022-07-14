@@ -52,6 +52,7 @@ Most of the subtypes correspond to regular Go values.
  * SexpBool - bool
  * SexpStr - string
  * SexpArray - slice
+ * SexpBytes - []byte
 
 The four which are special are `SexpSymbol`, `SexpPair`, `SexpHash`, and `SexpFunction`.
 
