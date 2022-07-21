@@ -433,8 +433,22 @@ characters in a string.
 ### Bytes Functions
 
 * `bytes2str` convert byte stream to string
+
+```clojure
+(bytes2str 0B68656c6c6f) ; returns "hello"
+```
+
 * `base64/decode` convert a base64 string to byte stream (need base64 extension)
+
+```clojure
+(base64/decode "aGVsbG8=") ; returns 0B68656c6c6f
+```
+
 * `base64/encode` convert byte stream to base64 encoded string (need base64 extension)
+
+```clojure
+(base64/encode 0B68656c6c6f) ; returns "aGVsbG8="
+```
 
 ### String Functions
 
@@ -662,10 +676,10 @@ mapping rules:
 * `time/parse` parse string/timestamp to time
 
 ```clojure
-(time/parse 1656988237) ; returns time by unix timestamp
-(time/parse "2015-02-23 23:54:55") => parse time by value, use default layout 2006-01-02 15:04:05
-(time/parse "2006-Jan-02" "2014-Feb-04") => parse time by layout and value
-(time/parse "2006-Jan-02" "2014-Feb-04" "Asia/Shanghai") => parse time by layout and value and location
+(time/parse 1656988237) ;; returns time by unix timestamp
+(time/parse "2015-02-23 23:54:55") ;; parse time by value, use default layout 2006-01-02 15:04:05
+(time/parse "2006-Jan-02" "2014-Feb-04") ;; parse time by layout and value
+(time/parse "2006-Jan-02" "2014-Feb-04" "Asia/Shanghai") ;; parse time by layout and value and location
 ```
 
 * `time/add-date` add year+month+day to time
