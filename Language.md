@@ -62,7 +62,7 @@ GLISP has mutable hashmaps which use Go maps internally. The literal syntax uses
  'b 2}
 ```
 
-The hash above maps `a` to 3 and `b` to 2. Hash keys can only be integers, strings, chars, or symbols.
+The hash above maps `a` to 3 and `b` to 2. Hash keys can only be integers, strings, chars, bools, or symbols.
 
 ### Quoting
 
@@ -180,9 +180,15 @@ The following builtin functions are provided by the language runtime.
 
 ### Integer shift operations
 
- * `sll` (shift-left logical)
+ * `sla` (shift-left arithmetic)
  * `sra` (shift-right arithmetic)
- * `srl` (shift-right logical)
+
+examples
+
+```clojure
+(sla 1 3) ;; returns 8
+(sra 1 1) ;; returns 0
+```
 
 ### Bitwise operations
 
@@ -190,10 +196,26 @@ The following builtin functions are provided by the language runtime.
  * `bit-or`
  * `bit-xor`
  * `bit-not` (one's complement)
+ 
+examples
+
+```clojure
+(bit-and 3 2) ; return 2
+(bit-or 3 1) ; return 3
+(bit-xor 3 1) ; returns 2
+(bit-not 2) ; returns -3
+```
 
 ### Boolean operations
 
  * `not`
+
+examples
+
+```clojure
+(not true) ; returns false
+(not false) ; returns true
+```
 
 ### Arithmetic
 
@@ -203,6 +225,16 @@ The following builtin functions are provided by the language runtime.
  * `/`
  * `mod` (modulo)
 
+examples 
+
+```clojure
+(+ 1 2 3) ; returns 6
+(- 2 1)  ; returns 1
+(* 3 4)  ; returns 12
+(/ 10 5)  ; return 2
+(mod 7 3) ; returns 1
+```
+
 ### Comparisons
 
  * `<`
@@ -210,29 +242,39 @@ The following builtin functions are provided by the language runtime.
  * `<=`
  * `>=`
  * `=`
- * `not=`
+ * `not=`, `!=`
+ 
+ examples
+ 
+```clojure
+(< 1 2) ; returns true
+(> 1 2) ; returns false
+(<= 1 2) ; returns true
+(>= 1 2) ; returns false
+(!= 1 2) ; returns true
+```
 
 ### Type Introspection
 
  * `zero?` (returns true only for 0, 0.0, and null character)
  * `null?` (returns true only for ())
  * `empty?` (returns true only for (), [], and {})
- * `list?`
- * `array?`
+ * `list?`  (returns true for list)
+ * `array?` (returns true for array)
  * `number?` (int, char, or float)
- * `int?`
- * `float?`
- * `char?`
- * `string?`
- * `symbol?`
- * `hash?`
+ * `int?` (returns true for integer)
+ * `float?` (returns true for float)
+ * `char?` (returns true for char)
+ * `string?` (returns true for string)
+ * `symbol?` (returns true for symbol)
+ * `hash?` (returns true for hash)
  * `typestr` (returns symbol,string,array,bool,char,float,function,hash,int,list,bytes)
 
 ### Symbolic 
 
- * `gensym` (returns new symbol)
- * `str2sym` convert string to symbol
- * `sym2str` convert symbol to string
+ * `gensym` (returns new anonymous symbol)
+ * `str2sym` (convert string to symbol)
+ * `sym2str` (convert symbol to string)
 
 ### Printing
 
@@ -311,7 +353,7 @@ arrays.
 * `exist?` function tells whether an element exists
 
 ```clojure
-(exist? ["a" "b"] "a") ; returns true
+(exist? '("a" "b") "a") ; returns true
 ```
 
 
@@ -418,25 +460,136 @@ characters of a string instead of elements of a list.
 > should import string extension first
 
 * `str/contains?` like golang's `strings.Contains`
+
+```clojure
+(str/contains? "abc" "b") ; returns true
+```
+
 * `str/count` like golang's `strings.Count`
+
+```clojure
+(str/count "abcc" "c") ; returns 2
+```
+
 * `str/start-with?` like golang's `strings.HasPrefix`
+
+```clojure
+(str/start-with? "abc" "a") ; returns true
+```
+
 * `str/end-with?` like golang's `strings.HasSuffix`
+
+```clojure
+(str/end-with? "abc" "c") ; returns true
+```
+
 * `str/index` like golang's `strings.Index`
+
+```clojure
+(str/index "abc" "b") ; returns 1
+```
+
 * `str/alpha?` check if string is all characters
+
+```clojure
+(str/alpha? "abc") ; returns true
+(str/alpha? "ab1") ; returns false
+```
+
 * `str/digit?` check if string is all digits
+
+```clojure
+(str/digit? "abc") ; return false
+(str/digit? "123") ; returns true
+```
+
 * `str/join` like golang's `strings.Join`
+
+```clojure
+(str/join ["a" "b"] "_") ; returns "a_b"
+```
+
 * `str/lower` transform all to lowercase
+
+```clojure
+(str/lower "ABC") ; returns "abc"
+```
+
 * `str/replace` like golang's `strings.ReplaceAll`
+
+```clojure
+(str/replace "abc" "b" "B") ; returns "aBc"
+```
+
 * `str/split` like golang's `strings.Split`
+
+```clojure
+(str/split "a_b" "_")  ; returns ["a" "b"]
+```
+
 * `str/title` turn first letter to upper case
+
+```clojure
+(str/title "abc")  ; returns "Abc"
+```
+
 * `str/title?` check if string is title case
+
+```clojure
+(str/title? "abc") ; returns false
+(str/title? "Abc") ; returns true
+```
+
 * `str/trim-prefix` like golang's `strings.TrimPrefix`
+
+```clojure
+(str/trim-prefix "_abc" "_") ; returns "abc"
+```
+
 * `str/trim-space` like golang's `strings.TrimSpace`
+
+```clojure
+(str/trim-space " abc ") ; returns "abc"
+```
+
 * `str/trim-suffix` like golang's `strings.TrimSuffix`
+
+```clojure
+(str/trim-suffix "abc_" "_") ; returns "abc"
+```
+
 * `str/upper` transform all to uppercase
+
+```clojure
+(str/upper "abc") ; returns "ABC"
+```
+
+* `str/md5` calculate string md5
+
+```clojure
+(str/md5 "abc") ; returns "900150983cd24fb0d6963f7d28e17f72"
+```
+
+* `str/mask` mask string
+
+```clojure
+(str/mask "hello" 1 2 "*") ; returns "h**lo"
+;; -1 means mask all
+(str/mask "hello" 1 -1 "*") ; returns "h****"
+```
+
 * `str2int` or `str2float` convert string to integer/float
-* `str2float` convert string to float
+
+```clojure
+(str2int "123") ; returns 123
+(str2float "3.14") ; returns 3.14
+```
+
 * `str2bytes` convert string to byte stream
+
+```clojure
+(str2bytes "abc") ; returns 0B616263
+```
 
 ### JSON Functions
 
@@ -476,6 +629,11 @@ mapping rules:
 | object | hash |
 | bool | bool |
 
+```clojure
+(json/stringify {'a 1 'b 2}) ; returns {"a":1,"b":2}
+(json/parse "{\"a\":1,\"b\":2}") ; returns hash {"a" 1 "b" 2}
+```
+
 ### Testing Functions
 
 * `assert` pass when condition is true, otherwise thow exception
@@ -488,56 +646,91 @@ mapping rules:
 ### Time Functions
 
 * `time/now` return current time
-* `time/format` format time
-* `time/parse` parse string/timestamp to time
-* `time/add-date` add year+month+day to time
-* `time/add` add year/month/day/hour/minute/secod to time
-* `time/sub` sub time1 and time2, returns in seconds
-* `time/year` get year number of time
-* `time/month` get month munber of time
-* `time/day` get day number of time
-* `time/hour` get hour number of time
-* `time/minute` get minute number of time
-* `time/second` get second number of time
-* `time/weekday` get weekday number of time
-
-examples:
 
 ```clojure
-(assert (> (time/now) (time/parse "2001-10-01 00:00:00")))
-(assert (> (time/parse 1656988237) (time/parse 1656988236)))
-(assert (= (time/parse 1656988237) (time/parse 1656988237)))
+(time/now) ; return current time
+```
 
-(let [tm (time/parse 1656988237)]
-     (assert (= 2022 (time/year tm)))
-     (assert (= 7 (time/month tm)))
-     (assert (= 5 (time/day tm)))
-     (assert (= 10 (time/hour tm)))
-     (assert (= 30 (time/minute tm)))
-     (assert (= 37 (time/second tm)))
-     (assert (= 2 (time/weekday tm)))
-     (let [tm2 (time/add-date tm 1 1 1)]
-       (assert (= 2023 (time/year tm2)))
-       (assert (= 8 (time/month tm2)))
-       (assert (= 6 (time/day tm2)))
-     )
-     (let [tm2 (time/add tm 1 'year)]
-       (assert (= 2023 (time/year tm2))))
-     (let [tm2 (time/add tm 1 'month)]
-       (assert (= 8 (time/month tm2))))
-     (let [tm2 (time/add tm 1 'day)]
-       (assert (= 6 (time/day tm2))))
-     (let [tm2 (time/add tm 3 'hour)]
-       (assert (= 13 (time/hour tm2))))
-     (let [tm2 (time/add tm 3 'minute)]
-       (assert (= 33 (time/minute tm2))))
-     (let [tm2 (time/add tm 3 'second)]
-       (assert (= 40 (time/second tm2))))
-)
+* `time/format` format time
 
-(let [t1 (time/parse 1656988237) t2 (time/parse 1656988230)]
-     (assert (= 7 (time/sub t1 t2)))
-)
+```clojure
+(time/format (time/now) 'timestamp) ; returns unix timestamp
+(time/format (time/now) 'timestamp-ms) ; returns unix timestamp mills
+(time/format (time/now) "2006-01-02 15:04:05") ; returns time string by layout 
+```
+
+* `time/parse` parse string/timestamp to time
+
+```clojure
+(time/parse 1656988237) ; returns time by unix timestamp
+(time/parse "2015-02-23 23:54:55") => parse time by value, use default layout 2006-01-02 15:04:05
+(time/parse "2006-Jan-02" "2014-Feb-04") => parse time by layout and value
+(time/parse "2006-Jan-02" "2014-Feb-04" "Asia/Shanghai") => parse time by layout and value and location
+```
+
+* `time/add-date` add year+month+day to time
+
+```clojure
+(time/add-date (time/now) 1 2 3) ; add 1 year and 2 months and 3 days to current time
+```
+
+* `time/add` add year/month/day/hour/minute/secod to time
+
+```clojure
+(time/add (time/now) 1 'year) ; add 1 year to current time
+(time/add (time/now) 1 'month); add 1 month to current time
+(time/add (time/now) 1 'day)  ; add 1 day to current time
+(time/add (time/now) 1 'hour)  ; add 1 hour to current time
+(time/add (time/now) 1 'minute)  ; add 1 minute to current time
+(time/add (time/now) 1 'second)  ; add 1 second to current time
+```
+
+* `time/sub` sub time1 and time2, returns in seconds
+
+```clojure
+(time/sub t1 t2) ; return (t1-t2) in seconds
+```
+
+* `time/year` get year number of time
+
+```clojure
+(time/year (time/now)) ; returns current year number
+```
+
+* `time/month` get month munber of time
+
+```clojure
+(time/month (time/now)) ; returns current month number
+```
+
+* `time/day` get day number of time
+
+```clojure
+(time/day (time/now)) ; returns current day number
+```
+
+* `time/hour` get hour number of time
+
+```clojure
+(time/hour (time/now)) ; return current hour number
+```
+
+* `time/minute` get minute number of time
+
+```clojure
+(time/minute (time/now)) ; return current minute number
+```
+
+* `time/second` get second number of time
+
+```clojure
+(time/second (time/now)) ; return current second number
+```
+
+* `time/weekday` get weekday number of time
+
+```clojure
+(time/weekday (time/now)) ; return current weeekday number
 ```
 
 ### Core Utils Functions
