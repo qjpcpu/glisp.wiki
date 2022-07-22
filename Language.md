@@ -190,34 +190,6 @@ function bodies, and let-statement bodies have implicit `begin` statements.
 
 The following builtin functions are provided by the language runtime.
 
-### Integer shift operations
-
- * `sla` (shift-left arithmetic)
- * `sra` (shift-right arithmetic)
-
-examples
-
-```clojure
-(sla 1 3) ;; returns 8
-(sra 1 1) ;; returns 0
-```
-
-### Bitwise operations
-
- * `bit-and`
- * `bit-or`
- * `bit-xor`
- * `bit-not` (one's complement)
- 
-examples
-
-```clojure
-(bit-and 3 2) ; return 2
-(bit-or 3 1) ; return 3
-(bit-xor 3 1) ; returns 2
-(bit-not 2) ; returns -3
-```
-
 ### Boolean operations
 
  * `not`
@@ -288,11 +260,6 @@ examples
  * `str2sym` (convert string to symbol)
  * `sym2str` (convert symbol to string)
 
-### Printing
-
- * `println` like golang's `fmt.Println`
- * `print` like golang's `fmt.Print`
- * `printf` like golang's `fmt.Printf`
 
 ### Array Functions
 
@@ -450,16 +417,10 @@ characters in a string.
 (bytes2str 0B68656c6c6f) ; returns "hello"
 ```
 
-* `base64/decode` convert a base64 string to byte stream (need base64 extension)
+* `str2bytes` convert string to byte stream
 
 ```clojure
-(base64/decode "aGVsbG8=") ; returns 0B68656c6c6f
-```
-
-* `base64/encode` convert byte stream to base64 encoded string (need base64 extension)
-
-```clojure
-(base64/encode 0B68656c6c6f) ; returns "aGVsbG8="
+(str2bytes "abc") ; returns 0B616263
 ```
 
 ### String Functions
@@ -483,7 +444,246 @@ characters of a string instead of elements of a list.
 
 * `str` show s-expr form of anything
 
-> should import string extension first
+* `str2int` or `str2float` convert string to integer/float
+
+```clojure
+(str2int "123") ; returns 123
+(str2float "3.14") ; returns 3.14
+```
+
+### High Order Functions
+
+* `map` apply a function to each element of list/array
+
+```clojure
+;;; add3 is a function (fn [a] (+ 3 a))
+(map add3 '(1 2 3)) ; returns '(4 5 6)
+(map add3 [1 2 3])   ; returns [4 5 6]
+```
+
+### Testing Functions
+
+* `assert` pass when condition is true, otherwise thow exception
+
+```clojure
+(assert (> 2 1)) ;; ok
+(assert (> 1 2)) ;; throw exception
+```
+
+## Extensions
+
+### Math Extension
+
+#### Bitwise operations
+
+ * `sla` (shift-left arithmetic)
+ * `sra` (shift-right arithmetic)
+
+examples
+
+```clojure
+(sla 1 3) ;; returns 8
+(sra 1 1) ;; returns 0
+```
+
+ * `bit-and`
+ * `bit-or`
+ * `bit-xor`
+ * `bit-not` (one's complement)
+ 
+examples
+
+```clojure
+(bit-and 3 2) ; return 2
+(bit-or 3 1) ; return 3
+(bit-xor 3 1) ; returns 2
+(bit-not 2) ; returns -3
+```
+
+### JSON Extension
+
+* `json/stringify` transform s-expression to json
+* `json/parse` parse json string to hash/array
+
+mapping rules:
+
+| S-expr | JSON |
+| ---- | ----   |
+| integer  | integer |
+| float | float |
+| string | string |
+| symbol | string |
+| () | null |
+| array | array |
+| bytes | base64 encoded string(same as golang's json.Marshal) |
+| list | array |
+| hash | object |
+| bool | bool |
+| char | integer value of char |
+| function | - |
+
+* `json/parse` parse string to s-expression
+
+mapping rules:
+
+| JSON | S-expr |
+| ---- | ----   |
+| integer  | integer |
+| float | float |
+| string | string |
+| null | () |
+| array | array |
+| object | hash |
+| bool | bool |
+
+```clojure
+(json/stringify {'a 1 'b 2}) ; returns {"a":1,"b":2}
+(json/parse "{\"a\":1,\"b\":2}") ; returns hash {"a" 1 "b" 2}
+```
+
+
+### Time Extension
+
+* `time/now` return current time
+
+```clojure
+(time/now) ; return current time
+```
+
+* `time/format` format time
+
+```clojure
+(time/format (time/now) 'timestamp) ; returns unix timestamp
+(time/format (time/now) 'timestamp-ms) ; returns unix timestamp mills
+(time/format (time/now) "2006-01-02 15:04:05") ; returns time string by layout 
+```
+
+* `time/parse` parse string/timestamp to time
+
+```clojure
+(time/parse 1656988237) ;; returns time by unix timestamp
+(time/parse "2015-02-23 23:54:55") ;; parse time by value, use default layout 2006-01-02 15:04:05
+(time/parse "2006-Jan-02" "2014-Feb-04") ;; parse time by layout and value
+(time/parse "2006-Jan-02" "2014-Feb-04" "Asia/Shanghai") ;; parse time by layout and value and location
+```
+
+* `time/add-date` add year+month+day to time
+
+```clojure
+(time/add-date (time/now) 1 2 3) ; add 1 year and 2 months and 3 days to current time
+```
+
+* `time/add` add year/month/day/hour/minute/secod to time
+
+```clojure
+(time/add (time/now) 1 'year) ; add 1 year to current time
+(time/add (time/now) 1 'month); add 1 month to current time
+(time/add (time/now) 1 'day)  ; add 1 day to current time
+(time/add (time/now) 1 'hour)  ; add 1 hour to current time
+(time/add (time/now) 1 'minute)  ; add 1 minute to current time
+(time/add (time/now) 1 'second)  ; add 1 second to current time
+```
+
+* `time/sub` sub time1 and time2, returns in seconds
+
+```clojure
+(time/sub t1 t2) ; return (t1-t2) in seconds
+```
+
+* `time/year` get year number of time
+
+```clojure
+(time/year (time/now)) ; returns current year number
+```
+
+* `time/month` get month munber of time
+
+```clojure
+(time/month (time/now)) ; returns current month number
+```
+
+* `time/day` get day number of time
+
+```clojure
+(time/day (time/now)) ; returns current day number
+```
+
+* `time/hour` get hour number of time
+
+```clojure
+(time/hour (time/now)) ; return current hour number
+```
+
+* `time/minute` get minute number of time
+
+```clojure
+(time/minute (time/now)) ; return current minute number
+```
+
+* `time/second` get second number of time
+
+```clojure
+(time/second (time/now)) ; return current second number
+```
+
+* `time/weekday` get weekday number of time
+
+```clojure
+(time/weekday (time/now)) ; return current weeekday number
+```
+
+### Core Extension
+
+#### Printing
+
+ * `println` like golang's `fmt.Println`
+ * `print` like golang's `fmt.Print`
+ * `printf` like golang's `fmt.Printf`
+
+
+#### Metaprograming
+
+* `alias` add alias for a function
+
+```clojure
+(defn user-define-function [arg] (+ arg 1))
+
+(assert (= 2 (user-define-function 1)))
+(alias udf user-define-function)
+(assert (= 2 (udf 1)))
+```
+
+* `currying` transform a normal function to currying function
+
+```clojure
+(currying function arguments_count &optional argument)
+```
+
+```clojure
+(def add2
+  ((currying (fn [a b] (+ a b)) 2) 100)
+  )
+(add2 1) ; returns 101
+(add2 3) ; returns 103
+```
+
+
+### Base64 Extension
+
+* `base64/decode` convert a base64 string to byte stream (need base64 extension)
+
+```clojure
+(base64/decode "aGVsbG8=") ; returns 0B68656c6c6f
+```
+
+* `base64/encode` convert byte stream to base64 encoded string (need base64 extension)
+
+```clojure
+(base64/encode 0B68656c6c6f) ; returns "aGVsbG8="
+```
+
+
+### String Extension
 
 * `str/contains?` like golang's `strings.Contains`
 
@@ -602,197 +802,4 @@ characters of a string instead of elements of a list.
 (str/mask "hello" 1 2 "*") ; returns "h**lo"
 ;; -1 means mask all
 (str/mask "hello" 1 -1 "*") ; returns "h****"
-```
-
-* `str2int` or `str2float` convert string to integer/float
-
-```clojure
-(str2int "123") ; returns 123
-(str2float "3.14") ; returns 3.14
-```
-
-* `str2bytes` convert string to byte stream
-
-```clojure
-(str2bytes "abc") ; returns 0B616263
-```
-
-### JSON Functions
-
-> should import json extension first
-
-* `json/stringify` transform s-expression to json
-* `json/parse` parse json string to hash/array
-
-mapping rules:
-
-| S-expr | JSON |
-| ---- | ----   |
-| integer  | integer |
-| float | float |
-| string | string |
-| symbol | string |
-| () | null |
-| array | array |
-| bytes | base64 encoded string(same as golang's json.Marshal) |
-| list | array |
-| hash | object |
-| bool | bool |
-| char | integer value of char |
-| function | - |
-
-* `json/parse` parse string to s-expression
-
-mapping rules:
-
-| JSON | S-expr |
-| ---- | ----   |
-| integer  | integer |
-| float | float |
-| string | string |
-| null | () |
-| array | array |
-| object | hash |
-| bool | bool |
-
-```clojure
-(json/stringify {'a 1 'b 2}) ; returns {"a":1,"b":2}
-(json/parse "{\"a\":1,\"b\":2}") ; returns hash {"a" 1 "b" 2}
-```
-
-### Testing Functions
-
-* `assert` pass when condition is true, otherwise thow exception
-
-```clojure
-(assert (> 2 1)) ;; ok
-(assert (> 1 2)) ;; throw exception
-```
-
-### Time Functions
-
-* `time/now` return current time
-
-```clojure
-(time/now) ; return current time
-```
-
-* `time/format` format time
-
-```clojure
-(time/format (time/now) 'timestamp) ; returns unix timestamp
-(time/format (time/now) 'timestamp-ms) ; returns unix timestamp mills
-(time/format (time/now) "2006-01-02 15:04:05") ; returns time string by layout 
-```
-
-* `time/parse` parse string/timestamp to time
-
-```clojure
-(time/parse 1656988237) ;; returns time by unix timestamp
-(time/parse "2015-02-23 23:54:55") ;; parse time by value, use default layout 2006-01-02 15:04:05
-(time/parse "2006-Jan-02" "2014-Feb-04") ;; parse time by layout and value
-(time/parse "2006-Jan-02" "2014-Feb-04" "Asia/Shanghai") ;; parse time by layout and value and location
-```
-
-* `time/add-date` add year+month+day to time
-
-```clojure
-(time/add-date (time/now) 1 2 3) ; add 1 year and 2 months and 3 days to current time
-```
-
-* `time/add` add year/month/day/hour/minute/secod to time
-
-```clojure
-(time/add (time/now) 1 'year) ; add 1 year to current time
-(time/add (time/now) 1 'month); add 1 month to current time
-(time/add (time/now) 1 'day)  ; add 1 day to current time
-(time/add (time/now) 1 'hour)  ; add 1 hour to current time
-(time/add (time/now) 1 'minute)  ; add 1 minute to current time
-(time/add (time/now) 1 'second)  ; add 1 second to current time
-```
-
-* `time/sub` sub time1 and time2, returns in seconds
-
-```clojure
-(time/sub t1 t2) ; return (t1-t2) in seconds
-```
-
-* `time/year` get year number of time
-
-```clojure
-(time/year (time/now)) ; returns current year number
-```
-
-* `time/month` get month munber of time
-
-```clojure
-(time/month (time/now)) ; returns current month number
-```
-
-* `time/day` get day number of time
-
-```clojure
-(time/day (time/now)) ; returns current day number
-```
-
-* `time/hour` get hour number of time
-
-```clojure
-(time/hour (time/now)) ; return current hour number
-```
-
-* `time/minute` get minute number of time
-
-```clojure
-(time/minute (time/now)) ; return current minute number
-```
-
-* `time/second` get second number of time
-
-```clojure
-(time/second (time/now)) ; return current second number
-```
-
-* `time/weekday` get weekday number of time
-
-```clojure
-(time/weekday (time/now)) ; return current weeekday number
-```
-
-### Core Utils Functions
-
-> should import core utils extension
-
-* `alias` add alias for a function
-
-```clojure
-(defn user-define-function [arg] (+ arg 1))
-
-(assert (= 2 (user-define-function 1)))
-(alias udf user-define-function)
-(assert (= 2 (udf 1)))
-```
-
-* `currying` transform a normal function to currying function
-
-```clojure
-(currying function arguments_count &optional argument)
-```
-
-```clojure
-(def add2
-  ((currying (fn [a b] (+ a b)) 2) 100)
-  )
-(add2 1) ; returns 101
-(add2 3) ; returns 103
-```
-
-### High Order Functions
-
-* `map` apply a function to each element of list/array
-
-```clojure
-;;; add3 is a function (fn [a] (+ 3 a))
-(map add3 '(1 2 3)) ; returns '(4 5 6)
-(map add3 [1 2 3])   ; returns [4 5 6]
 ```
