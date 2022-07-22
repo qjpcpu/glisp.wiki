@@ -17,6 +17,18 @@ The following are different kinds of literal syntax for these atoms.
 #c ; the character 'c'
 #\n ; the newline character
 #\' ; the single quote character
+#\( ; character (
+#\) ; character )
+#\[ : character [
+#\] ; character ]
+#\# ; character #
+#\~ ; character ~
+#\` ; character `
+#\{ ; character {
+#\} ; character }
+#\" ; character "
+#\; ; character ;
+#\\ ; character \
 "asdfsd" ; a string
 asdfsd ; a symbol
 true ; the "true" boolean
