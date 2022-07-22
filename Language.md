@@ -462,6 +462,20 @@ characters of a string instead of elements of a list.
 (map add3 [1 2 3])   ; returns [4 5 6]
 ```
 
+* `foldl` fold left
+
+```clojure
+(foldl + 0 [1 2 3 4]) ; returns the sum of [1 2 3 4], which is 10
+(foldl * 1 [1 2 3 4]) ; returns the product of [1 2 3 4], which is 24
+```
+
+* `filter` filter a list or array by function
+
+```clojure
+(defn even? [a] (= 0 (mod a)))
+(filter even? [1 2 3 4]) ; return even numbers
+```
+
 ### Testing Functions
 
 * `assert` pass when condition is true, otherwise thow exception
