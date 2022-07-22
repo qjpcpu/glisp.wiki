@@ -252,6 +252,7 @@ examples
  * `string?` (returns true for string)
  * `symbol?` (returns true for symbol)
  * `hash?` (returns true for hash)
+ * `bytes?`(returns true for bytes)
  * `typestr` (returns symbol,string,array,bool,char,float,function,hash,int,list,bytes)
 
 ### Symbolic 
@@ -472,6 +473,41 @@ characters of a string instead of elements of a list.
 
 ## Extensions
 
+### Core Extension
+
+#### Metaprograming
+
+* `alias` add alias for a function
+
+```clojure
+(defn user-define-function [arg] (+ arg 1))
+
+(assert (= 2 (user-define-function 1)))
+(alias udf user-define-function)
+(assert (= 2 (udf 1)))
+```
+
+* `currying` transform a normal function to currying function
+
+```clojure
+(currying function arguments_count &optional argument)
+```
+
+```clojure
+(def add2
+  ((currying (fn [a b] (+ a b)) 2) 100)
+  )
+(add2 1) ; returns 101
+(add2 3) ; returns 103
+```
+
+#### Printing
+
+ * `println` like golang's `fmt.Println`
+ * `print` like golang's `fmt.Print`
+ * `printf` like golang's `fmt.Printf`
+
+
 ### Math Extension
 
 #### Bitwise operations
@@ -630,41 +666,6 @@ mapping rules:
 
 ```clojure
 (time/weekday (time/now)) ; return current weeekday number
-```
-
-### Core Extension
-
-#### Printing
-
- * `println` like golang's `fmt.Println`
- * `print` like golang's `fmt.Print`
- * `printf` like golang's `fmt.Printf`
-
-
-#### Metaprograming
-
-* `alias` add alias for a function
-
-```clojure
-(defn user-define-function [arg] (+ arg 1))
-
-(assert (= 2 (user-define-function 1)))
-(alias udf user-define-function)
-(assert (= 2 (udf 1)))
-```
-
-* `currying` transform a normal function to currying function
-
-```clojure
-(currying function arguments_count &optional argument)
-```
-
-```clojure
-(def add2
-  ((currying (fn [a b] (+ a b)) 2) 100)
-  )
-(add2 1) ; returns 101
-(add2 3) ; returns 103
 ```
 
 
