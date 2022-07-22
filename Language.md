@@ -2,7 +2,7 @@
 
 ### Atoms
 
-GLISP has six types of Atoms: ints, floats, strings, chars, bools, bytes, and symbols.
+GLISP has seven types of Atoms: ints, floats, strings, chars, bools, bytes, and symbols.
 The following are different kinds of literal syntax for these atoms.
 
 ```clojure
@@ -284,9 +284,7 @@ The `aget` function indexes into an array.
 The `aset!` function modifies the value in the array at the given index
 
 ```clojure
-(def arr [0 1 2])
-(aset! arr 1 3)
-; arr should now be [0 3 2]
+(aset! [0 1 2] 1 3) ; arr should now be [0 3 2]
 ```
 
 So yes, arrays are mutable in GLISP.
@@ -298,6 +296,10 @@ The `exist?` function tells whether an element exists
 ```
 
 The `slice` function get a sub range of array
+
+```clojure
+(slice array from to) ; returns elements range [from,to) of array
+```
 
 ```clojure
 (slice [1 2 3 4] 1 3)  ; returns [2 3]
@@ -393,6 +395,14 @@ The `concat` function can concatenate two arrays, two strings, or two lists
 The `len` function returns the number of elements in an array or number of
 characters in a string.
 
+```clojure
+(len "abc") ; returns 3
+(len (str2bytes "abc")) ; returns 3
+(len [1 2 3]) ; returns 3
+(len {'a 1}) ; returns 1
+(len '(1))  ; returns 1
+```
+
 ### Macros
 
 * `defmac` defines a macro. Macros use function syntax, with arguments in [] an array.
@@ -426,10 +436,14 @@ characters in a string.
 
 ### String Functions
 
-* `sget`
+* `sget` get char from string
 
 The `sget` function is similar to the `aget` function, except it operates on
 characters of a string instead of elements of a list.
+
+```clojure
+(sget "abcd" 2) ; returns #c
+```
 
 * `append` char to string
 
@@ -444,6 +458,10 @@ characters of a string instead of elements of a list.
 ```
 
 * `str` show s-expr form of anything
+
+```clojure
+(str 1) ; returns "1"
+```
 
 * `str2int` or `str2float` convert string to integer/float
 
@@ -472,7 +490,7 @@ characters of a string instead of elements of a list.
 * `filter` filter a list or array by function
 
 ```clojure
-(defn even? [a] (= 0 (mod a)))
+(defn even? [a] (= 0 (mod a 2)))
 (filter even? [1 2 3 4]) ; return even numbers
 ```
 
@@ -528,6 +546,14 @@ characters of a string instead of elements of a list.
 
  * `sla` (shift-left arithmetic)
  * `sra` (shift-right arithmetic)
+ * `sll8` (8bit shift-left logical)
+ * `sll16` (16bit shift-left logical)
+ * `sll32` (32bit shift-left logical)
+ * `sll64` (64bit shift-left logical)
+ * `srl8` (8bit shift-right logical)
+ * `srl16` (16bit shift-right logical)
+ * `srl32` (32bit shift-right logical)
+ * `srl64` (64bit shift-right logical)
 
 examples
 
@@ -552,8 +578,7 @@ examples
 
 ### JSON Extension
 
-* `json/stringify` transform s-expression to json
-* `json/parse` parse json string to hash/array
+* `json/stringify` transform s-expression to json string
 
 mapping rules:
 
@@ -605,7 +630,7 @@ mapping rules:
 ```clojure
 (time/format (time/now) 'timestamp) ; returns unix timestamp
 (time/format (time/now) 'timestamp-ms) ; returns unix timestamp mills
-(time/format (time/now) "2006-01-02 15:04:05") ; returns time string by layout 
+(time/format (time/now) "2006-01-02 15:04:05") ; returns time string by layout, layout reference https://pkg.go.dev/time#pkg-constants
 ```
 
 * `time/parse` parse string/timestamp to time
@@ -768,7 +793,7 @@ mapping rules:
 (str/split "a_b" "_")  ; returns ["a" "b"]
 ```
 
-* `str/title` turn first letter to upper case
+* `str/title` turn first letter to title case
 
 ```clojure
 (str/title "abc")  ; returns "Abc"
