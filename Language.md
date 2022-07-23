@@ -201,6 +201,26 @@ examples
 (not false) ; returns true
 ```
 
+### Float operations
+
+* `float2int`
+
+convert float to integer
+
+```clojure
+(float2int 1.2) ; returns 1
+(float2int 1.9) ; returns 1
+```
+
+* `round` 
+
+convert float to nearest integer
+
+```clojure
+(round 0.5) ; returns 1
+(round 1.1) ; returns 1
+```
+
 ### Arithmetic
 
  * `+`
