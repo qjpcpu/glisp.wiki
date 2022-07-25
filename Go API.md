@@ -123,13 +123,12 @@ You can write functions in Go to be called by LISP code. Your function must
 have a signature like the following.
 
 ```go
-func Function(env *glisp.Environment, name string, args []glisp.Sexp) (glisp.Sexp, error) {
+func Function(env *glisp.Environment, args []glisp.Sexp) (glisp.Sexp, error) {
     // ...
 }
 ```
 
-The first argument is the interpreter environment, the second argument is the
-name by which the function was called, and the third argument is the arguments
+The first argument is the interpreter environment,  the second argument is the arguments
 passed into the function by the LISP code.
 
 The function should return the result LISP expression and nil if everything
@@ -140,16 +139,16 @@ Once you've defined your function, you can add it into an environment using
 the `AddFunction` method.
 
 ```go
-env.AddFunction(Function)
+env.AddFunction(name, Function)
 ```
 
-## Adding Global Variables
+## Adding Variables
 
-Sexp objects can be bound to names in the global scope of the environment by calling the `AddGlobal` method.
+Sexp objects can be bound to names in the current scope of the environment by calling the `Bind` method.
 
 ```go
-// bind "bar" to variable foo in global scope
-env.AddGlobal("foo", SexpStr("bar"))
+// bind "bar" to variable foo in current scope
+env.Bind("foo", SexpStr("bar"))
 ```
 
 ## Defining your own types
