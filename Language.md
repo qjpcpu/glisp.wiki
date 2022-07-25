@@ -190,6 +190,24 @@ function bodies, and let-statement bodies have implicit `begin` statements.
 
 The following builtin functions are provided by the language runtime.
 
+### Arithmetic
+
+ * `+`
+ * `-`
+ * `*`
+ * `/`
+ * `mod` (modulo)
+
+examples 
+
+```clojure
+(+ 1 2 3) ; returns 6
+(- 2 1)  ; returns 1
+(* 3 4)  ; returns 12
+(/ 10 5)  ; return 2
+(mod 7 3) ; returns 1
+```
+
 ### Boolean operations
 
  * `not`
@@ -213,7 +231,7 @@ examples
 * `float2str` convert float to string
 
 ```clojure
-(float2str float prec) ; float2str behave the same like str without arugment prec
+(float2str float prec) ; float2str behaves the same like str without argument prec
 ```
 
 ```clojure
@@ -227,24 +245,6 @@ convert float to nearest integer
 ```clojure
 (round 0.5) ; returns 1
 (round 1.1) ; returns 1
-```
-
-### Arithmetic
-
- * `+`
- * `-`
- * `*`
- * `/`
- * `mod` (modulo)
-
-examples 
-
-```clojure
-(+ 1 2 3) ; returns 6
-(- 2 1)  ; returns 1
-(* 3 4)  ; returns 12
-(/ 10 5)  ; return 2
-(mod 7 3) ; returns 1
 ```
 
 ### Comparisons
