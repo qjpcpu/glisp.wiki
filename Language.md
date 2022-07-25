@@ -203,13 +203,21 @@ examples
 
 ### Float operations
 
-* `float2int`
-
-convert float to integer
+* `float2int` convert float to integer
 
 ```clojure
 (float2int 1.2) ; returns 1
 (float2int 1.9) ; returns 1
+```
+
+* `float2str` convert float to string
+
+```clojure
+(float2str float prec) ; float2str behave the same like str without arugment prec
+```
+
+```clojure
+(float2str 14.285714285714286 3) ; returns 14.286
 ```
 
 * `round` 
