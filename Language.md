@@ -561,6 +561,22 @@ characters of a string instead of elements of a list.
 (add2 3) ; returns 103
 ```
 
+* `partial` transform a normal function to partial function
+
+```clojure
+(partial function arg1 args2...)
+```
+
+```clojure
+(def double (partial * 2))
+(double 1) ; returns 2
+(double 2) ; returns 4
+
+(def add3 (partial + 1 1 1))
+(add3 1) ; returns 4
+(add3 7) ; returns 10
+```
+
 #### Printing
 
  * `println` like golang's `fmt.Println`
