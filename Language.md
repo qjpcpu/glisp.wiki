@@ -508,6 +508,13 @@ characters of a string instead of elements of a list.
 (map add3 [1 2 3])   ; returns [4 5 6]
 ```
 
+* `flatmap`
+
+```clojure
+(flatmap (fn [a] [a (+ a 1)]) [100 200 300]) ; returns [100 101 200 201 300 301]
+(flatmap (fn [a] (list a (+ a 1))) '(100 200 300)) ; returns (100 101 200 201 300 301)
+```
+
 * `foldl` fold left
 
 ```clojure
