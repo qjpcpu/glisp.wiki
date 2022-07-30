@@ -887,3 +887,19 @@ mapping rules:
 ;; -1 means mask all
 (str/mask "hello" 1 -1 "*") ; returns "h****"
 ```
+
+### Random Extension
+
+
+ * `rand` random integer
+ 
+ ```clojure
+(rand) ; return integer in [0,100)
+(rand 200) ; return integer in [0,200]
+ ```
+ 
+* `randf` random float in [0,1)
+
+```clojure
+(randf) ; return float in [0,1)
+```
