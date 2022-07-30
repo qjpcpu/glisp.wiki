@@ -522,6 +522,23 @@ characters of a string instead of elements of a list.
 (filter even? [1 2 3 4]) ; return even numbers
 ```
 
+* `compose` multiple functions
+
+```clojure
+(map
+    (compose
+      ;; add 1 to every integer
+      (fn [a] (+ a 1))
+      ;; convert integer to string
+      str
+      ;; append char ! to string
+      (fn [a] (append a #!))
+      )
+    [100 200 300 400])
+; returns ["101!" "201!" "301!" "401!"]
+```
+
+        
 ### Testing Functions
 
 * `assert` pass when condition is true, otherwise thow exception
