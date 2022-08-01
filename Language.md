@@ -326,11 +326,12 @@ The `exist?` function tells whether an element exists
 The `slice` function get a sub range of array
 
 ```clojure
-(slice array from to) ; returns elements range [from,to) of array
+(slice array from to) ; returns elements range [from,to) of array, the argument to can be omited
 ```
 
 ```clojure
 (slice [1 2 3 4] 1 3)  ; returns [2 3]
+(slice [1 2 3 4] 1) ; returns [2 3 4]
 ```
 
 ### List Functions
@@ -483,6 +484,7 @@ characters of a string instead of elements of a list.
 
 ```clojure
 (slice "abcd" 1 3) ; returns "bc"
+(slice "abcd" 1) ; returns "bcd"
 ```
 
 * `str` show s-expr form of anything
