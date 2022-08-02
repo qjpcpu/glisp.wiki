@@ -517,18 +517,20 @@ characters of a string instead of elements of a list.
 (flatmap (fn [a] (list a (+ a 1))) '(100 200 300)) ; returns (100 101 200 201 300 301)
 ```
 
-* `foldl` fold left
+* `foldl` fold left for list/array/hash
 
 ```clojure
 (foldl + 0 [1 2 3 4]) ; returns the sum of [1 2 3 4], which is 10
 (foldl * 1 [1 2 3 4]) ; returns the product of [1 2 3 4], which is 24
+(foldl (fn [k v acc] (+ acc v)) 0 {'a 1 'b 2}) ; returns 3
 ```
 
-* `filter` filter a list or array by function
+* `filter` filter a list or array or hash by function
 
 ```clojure
 (defn even? [a] (= 0 (mod a 2)))
 (filter even? [1 2 3 4]) ; return even numbers
+(filter (fn [k v] (even? v)) {'a 1 'b 2}) ; returns {'b 2}
 ```
 
 * `compose` multiple functions
