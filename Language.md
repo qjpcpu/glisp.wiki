@@ -955,3 +955,20 @@ mapping rules:
 (list/uniq ["a" "a" "b"]) ; returns ["a" "b"]
 (list/uniq '("a" "a" "b")) ; returns '("a" "b")
 ```
+
+### IO Extensions
+
+* `io/read-file` read file as bytes
+
+* `io/write-file` write string/bytes to file
+
+* `io/file-exist?` check whether file exist
+
+* `io/remove-file` delete file
+
+```clojure
+(io/write-file "file.txt" "hello") ; create file file.txt and write "hello" into file
+(io/read-file "file.txt") ; return "hello" as bytes
+(io/file-exist? "file.txt") ; returns true
+(io/remove-file "file.txt") ; delete file file.txt
+```
