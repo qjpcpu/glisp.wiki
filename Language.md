@@ -702,6 +702,8 @@ mapping rules:
 ```clojure
 (time/format (time/now) 'timestamp) ; returns unix timestamp
 (time/format (time/now) 'timestamp-ms) ; returns unix timestamp mills
+(time/format (time/now) 'timestamp-micro) ; returns unix timestamp micro seconds
+(time/format (time/now) 'timestamp-nano) ; returns unix timestamp nano seconds
 (time/format (time/now) "2006-01-02 15:04:05") ; returns time string by layout, layout reference https://pkg.go.dev/time#pkg-constants
 ```
 
@@ -710,6 +712,8 @@ mapping rules:
 ```clojure
 (time/parse 1656988237) ;; parse time by unix timestamp
 (time/parse 1656988237000 'timestamp-ms) ;; parse time by unix timestamp milli
+(time/parse 1656988237000 'timestamp-micro) ;; parse time by unix timestamp micro seconds
+(time/parse 1656988237000 'timestamp-nano) ;; parse time by unix timestamp nano seconds
 (time/parse "2015-02-23 23:54:55") ;; parse time by value, use default layout 2006-01-02 15:04:05
 (time/parse "2006-Jan-02" "2014-Feb-04") ;; parse time by layout and value
 (time/parse "2006-Jan-02" "2014-Feb-04" "Asia/Shanghai") ;; parse time by layout and value and location
