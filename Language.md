@@ -230,6 +230,19 @@ convert float to nearest integer
 (round 1.1) ; returns 1
 ```
 
+### Char operations
+
+* `char2int` convert char to integer
+
+```clojure
+(char2int #a) ; return 97
+```
+
+* `char2str` convert char to string
+
+```clojure
+(char2str #a) ; return "a"
+```
 
 ### Type Introspection
 
