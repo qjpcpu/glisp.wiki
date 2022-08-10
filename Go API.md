@@ -123,7 +123,7 @@ You can write functions in Go to be called by LISP code. Your function must
 have a signature like the following.
 
 ```go
-func Function(env *glisp.Context, args []glisp.Sexp) (glisp.Sexp, error) {
+func Function(env *glisp.Environment, args []glisp.Sexp) (glisp.Sexp, error) {
     // ...
 }
 ```

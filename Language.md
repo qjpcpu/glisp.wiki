@@ -190,23 +190,6 @@ function bodies, and let-statement bodies have implicit `begin` statements.
 
 The following builtin functions are provided by the language runtime.
 
-### Arithmetic
-
- * `+`
- * `-`
- * `*`
- * `/`
- * `mod` (modulo)
-
-examples 
-
-```clojure
-(+ 1 2 3) ; returns 6
-(- 2 1)  ; returns 1
-(* 3 4)  ; returns 12
-(/ 10 5)  ; return 2
-(mod 7 3) ; returns 1
-```
 
 ### Boolean operations
 
@@ -247,24 +230,6 @@ convert float to nearest integer
 (round 1.1) ; returns 1
 ```
 
-### Comparisons
-
- * `<`
- * `>`
- * `<=`
- * `>=`
- * `=`
- * `not=`, `!=`
- 
- examples
- 
-```clojure
-(< 1 2) ; returns true
-(> 1 2) ; returns false
-(<= 1 2) ; returns true
-(>= 1 2) ; returns false
-(!= 1 2) ; returns true
-```
 
 ### Type Introspection
 
@@ -563,6 +528,44 @@ characters of a string instead of elements of a list.
 
 ### Core Extension
 
+#### Arithmetic
+
+ * `+`
+ * `-`
+ * `*`
+ * `/`
+ * `mod` (modulo)
+
+examples 
+
+```clojure
+(+ 1 2 3) ; returns 6
+(- 2 1)  ; returns 1
+(* 3 4)  ; returns 12
+(/ 10 5)  ; return 2
+(mod 7 3) ; returns 1
+```
+
+#### Comparisons
+
+ * `<`
+ * `>`
+ * `<=`
+ * `>=`
+ * `=`
+ * `not=`, `!=`
+ 
+ examples
+ 
+```clojure
+(< 1 2) ; returns true
+(> 1 2) ; returns false
+(<= 1 2) ; returns true
+(>= 1 2) ; returns false
+(!= 1 2) ; returns true
+```
+
+
 #### Metaprograming
 
 * `alias` add alias for a function
@@ -603,6 +606,16 @@ characters of a string instead of elements of a list.
 (def add3 (partial + 1 1 1))
 (add3 1) ; returns 4
 (add3 7) ; returns 10
+```
+
+* `override` override an exist function
+
+```clojure
+;; extend - operand to support array/list
+(override - (fn [f] (fn [a b]
+                        (cond (or (list? a) (array? a)) (list/complement a b) (f a b)))))
+
+(- [1 2 3] [2 3]) ; returns [1]
 ```
 
 #### Printing
