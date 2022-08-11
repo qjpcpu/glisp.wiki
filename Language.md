@@ -244,6 +244,12 @@ convert float to nearest integer
 (char2str #a) ; return "a"
 ```
 
+* `int2char` convert integer to char
+
+```clojure
+(int2char 97) ; return #a
+```
+
 ### Type Introspection
 
  * `zero?` (returns true only for 0, 0.0, and null character)
