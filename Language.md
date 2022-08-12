@@ -387,6 +387,15 @@ The `exist?` function tells whether a key exist in hash
 (exist? {"a" "b"} "a") ; returns true
 ```
 
+The `hsearch` function search value by keyword
+
+```clojure
+(def h {"a" {"b" 1}})
+(hsearch h "a.b") ; return 1
+```
+
+Full search syntax please referer to [qjson](https://github.com/qjpcpu/qjson)
+
 ### Generic Container Operations
 
 The `append` function can append an expression to the end of an array or
