@@ -257,6 +257,7 @@ convert float to nearest integer
  * `empty?` (returns true only for (), [], and {})
  * `list?`  (returns true for list)
  * `array?` (returns true for array)
+ * `bool?` (returns true for boolean)
  * `number?` (int, char, or float)
  * `int?` (returns true for integer)
  * `float?` (returns true for float)
@@ -1001,19 +1002,25 @@ mapping rules:
 (list/uniq '("a" "a" "b")) ; returns '("a" "b")
 ```
 
-### IO Extensions
+### OS Extensions
 
-* `io/read-file` read file as bytes
+* `os/read-file` read file as bytes
 
-* `io/write-file` write string/bytes to file
+* `os/write-file` write string/bytes to file
 
-* `io/file-exist?` check whether file exist
+* `os/file-exist?` check whether file exist
 
-* `io/remove-file` delete file
+* `os/remove-file` delete file
 
 ```clojure
-(io/write-file "file.txt" "hello") ; create file file.txt and write "hello" into file
-(io/read-file "file.txt") ; return "hello" as bytes
-(io/file-exist? "file.txt") ; returns true
-(io/remove-file "file.txt") ; delete file file.txt
+(os/write-file "file.txt" "hello") ; create file file.txt and write "hello" into file
+(os/read-file "file.txt") ; return "hello" as bytes
+(os/file-exist? "file.txt") ; returns true
+(os/remove-file "file.txt") ; delete file file.txt
+```
+
+* `os/exec` execute system command
+
+```clojure
+(os/exec echo -n hello world) ; return "hello world"
 ```
