@@ -731,7 +731,7 @@ The `json/query` function query hash/array by keyword
 
 Full search syntax please referer to [qjson](https://github.com/qjpcpu/qjson)
 
-The `json/set` function set value by path
+The `json/set` function set value by path, return the modified hash/array
 
 ```clojure
 (def h {"a" {"b" 1}})
