@@ -645,17 +645,6 @@ examples
  * `printf` like golang's `fmt.Printf`
 
 
-#### Query
-
-The `query` function query hash/array by keyword
-
-```clojure
-(def h {"a" {"b" 1}})
-(query h "a.b") ; return 1
-```
-
-Full search syntax please referer to [qjson](https://github.com/qjpcpu/qjson)
-
 ### Math Extension
 
 #### Bitwise operations
@@ -732,6 +721,22 @@ mapping rules:
 (json/parse "{\"a\":1,\"b\":2}") ; returns hash {"a" 1 "b" 2}
 ```
 
+
+The `json/query` function query hash/array by keyword
+
+```clojure
+(def h {"a" {"b" 1}})
+(json/query h "a.b") ; return 1
+```
+
+Full search syntax please referer to [qjson](https://github.com/qjpcpu/qjson)
+
+The `json/set` function set value by path
+
+```clojure
+(def h {"a" {"b" 1}})
+(json/set h "a.b" 2) ; return {"a" {"b" 2}}
+```
 
 ### Time Extension
 
@@ -888,6 +893,24 @@ mapping rules:
 ```clojure
 (str/digit? "abc") ; return false
 (str/digit? "123") ; returns true
+```
+
+* `str/integer?` check if string is integer
+
+```clojure
+(str/integer? "123") ;return true
+```
+
+* `str/float?` check if string is float
+
+```clojure
+(str/float? "3.14") ;return true
+```
+
+* `str/bool?` check if string is boolean
+
+```clojure
+(str/bool? "false") ;return true
 ```
 
 * `str/join` like golang's `strings.Join`
