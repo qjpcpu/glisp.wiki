@@ -722,7 +722,7 @@ mapping rules:
 ```
 
 
-The `json/query` function query hash/array by keyword
+* The `json/query` function query hash/array by keyword
 
 ```clojure
 (def h {"a" {"b" 1}})
@@ -731,7 +731,7 @@ The `json/query` function query hash/array by keyword
 
 Full search syntax please referer to [qjson](https://github.com/qjpcpu/qjson)
 
-The `json/set` function set value by path, return the modified hash/array
+* The `json/set` function set value by path, return the modified hash/array
 
 ```clojure
 (def h {"a" {"b" 1}})
