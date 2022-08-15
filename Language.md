@@ -1024,5 +1024,5 @@ mapping rules:
 * `os/exec` execute system command
 
 ```clojure
-(os/exec echo -n hello world) ; return "hello world"
+(os/exec "echo -n hello world") ; return "hello world"
 ```
