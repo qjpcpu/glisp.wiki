@@ -738,6 +738,13 @@ Full search syntax please referer to [qjson](https://github.com/qjpcpu/qjson)
 (json/set h "a.b" 2) ; return {"a" {"b" 2}}
 ```
 
+* The `json/del` function delete value by path, return the modified hash/array
+
+```clojure
+(def h {"a" {"b" 1}})
+(json/del h "a.b") ; return {"a" {}}
+```
+
 ### Time Extension
 
 * `time/now` return current time
