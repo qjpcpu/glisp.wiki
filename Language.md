@@ -1111,9 +1111,9 @@ Auto send json request if payload is `hash/array/list`:
 
 
 ```clojure
-(http/post "http://example.com" '-d {"a" 1 "b" 2}) ; return json request with json {"a":1,"b":2}
-(http/post "http://example.com" '-d ["a" "b"]) ; return json request with json ["a","b"]
-(http/post "http://example.com" '-d '("a" "b")) ; return json request with json ["a","b"]
+(http/post "http://example.com" '-d {"a" 1 "b" 2}) ; send json request with json {"a":1,"b":2}
+(http/post "http://example.com" '-d ["a" "b"]) ; send json request with json ["a","b"]
+(http/post "http://example.com" '-d '("a" "b")) ; send json request with json ["a","b"]
 ```
 
 
@@ -1130,7 +1130,7 @@ These `http/METHOD` functions don't return http status code to user, so here's `
 (cdr (http/curl "http://example.com")) ; return body bytes
 ```
 
-The function `http/curl` share these flags with `http/METHOD` functions:
+The function `http/curl` share same flags with `http/METHOD` functions:
 
 ```clojure
 (http/curl -H "header1:value1" "http://example.com") ; send request with custom header
