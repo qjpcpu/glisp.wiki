@@ -685,6 +685,15 @@ examples
 
 * `json/stringify` transform s-expression to json string
 
+```clojure
+(json/stringify {"a" 1}) ;return {"a":1}
+(json/stringify {"a" 1} true)  ;return json string with indent
+;return 
+;{
+;    "a": 1
+;}
+```
+
 mapping rules:
 
 | S-expr | JSON |
@@ -1056,3 +1065,74 @@ Full search syntax please referer to [qjson](https://github.com/qjpcpu/qjson)
 ```clojure
 (os/exec "echo -n hello world") ; return "hello world"
 ```
+
+### HTTP Extensions
+
+* `http/get`, `http/post`, `http/put`, `http/patch`, `http/delete`, `http/options`, `http/head` send http request by corresponding method, return  bytes.
+
+```clojure
+(http/get "http://example.com") ; return bytes
+```
+
+Send request with data by option `-d`:
+
+```clojure
+(http/post "http://example.com" '-d "body-string")
+```
+
+Send request with custom header `-H`:
+
+```clojure
+(http/post "http://example.com" '-d "{\"key\":100}" '-H "content-type:application/json")
+```
+
+Send request with timeout `-timeout`:
+
+```clojure
+(http/get "http://example.com" '-timeout 1) ; send request with timeout 1s
+(http/get "http://example.com" '-timeout 1m) ; send request with timeout 1m
+(http/get "http://example.com" '-timeout 1ms) ; send request with timeout 1ms
+```
+
+Return header within response by option `-i`:
+
+```clojure
+(http/get "http://example.com" '-i) ; return headers within response
+;; example response
+;; HTTP/1.1 200 OK
+;; Content-Type: application/json; charset=utf-8
+;; Date: Fri, 19 Aug 2022 12:29:04 GMT
+;; Content-Length: 18
+;; 
+;; {"message":"pong"}
+```
+
+Auto send json request if payload is `hash/array/list`:
+
+
+```clojure
+(http/post "http://example.com" '-d {"a" 1 "b" 2}) ; return json request with json {"a":1,"b":2}
+(http/post "http://example.com" '-d ["a" "b"]) ; return json request with json ["a","b"]
+(http/post "http://example.com" '-d '("a" "b")) ; return json request with json ["a","b"]
+```
+
+
+* `http/curl`
+
+These `http/METHOD` functions don't return http status code to user, so here's `http/curl`, which return a cons cell `(status_code . response_bytes)`.
+
+```clojure
+(http/curl "http://example.com") ; return (200 . BODY_BYTES)
+(http/curl '-X "POST" "http://example.com" '-d "payload") ; send a post request
+;; get response status code
+(car (http/curl "http://example.com")) ; return 200
+;; get response body
+(cdr (http/curl "http://example.com")) ; return body bytes
+```
+
+The function `http/curl` share these flags with `http/METHOD` functions:
+
+```clojure
+(http/curl -H "header1:value1" "http://example.com") ; send request with custom header
+```
+
