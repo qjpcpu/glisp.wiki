@@ -1043,7 +1043,7 @@ Full search syntax please referer to [qjson](https://github.com/qjpcpu/qjson)
 (list/uniq '("a" "a" "b")) ; returns '("a" "b")
 ```
 
-### OS Extensions
+### OS Extension
 
 * `os/read-file` read file as bytes
 
@@ -1066,7 +1066,7 @@ Full search syntax please referer to [qjson](https://github.com/qjpcpu/qjson)
 (os/exec "echo -n hello world") ; return "hello world"
 ```
 
-### HTTP Extensions
+### HTTP Extension
 
 * `http/get`, `http/post`, `http/put`, `http/patch`, `http/delete`, `http/options`, `http/head` send http request by corresponding method, return  bytes.
 
@@ -1074,7 +1074,7 @@ Full search syntax please referer to [qjson](https://github.com/qjpcpu/qjson)
 (http/get "http://example.com") ; return bytes
 ```
 
-Send request with data by option `-d`:
+Send request with payload by option `-d`, the payload data can be `string/bytes/hash/list/array`:
 
 ```clojure
 (http/post "http://example.com" '-d "body-string")
