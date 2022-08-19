@@ -1098,7 +1098,6 @@ Return header within response by option `-i`:
 
 ```clojure
 (http/get "http://example.com" '-i) ; return headers within response
-;; example response
 ;; HTTP/1.1 200 OK
 ;; Content-Type: application/json; charset=utf-8
 ;; Date: Fri, 19 Aug 2022 12:29:04 GMT
