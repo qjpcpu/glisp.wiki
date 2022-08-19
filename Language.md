@@ -1090,8 +1090,8 @@ Send request with timeout `-timeout`:
 
 ```clojure
 (http/get "http://example.com" '-timeout 1) ; send request with timeout 1s
-(http/get "http://example.com" '-timeout 1m) ; send request with timeout 1m
-(http/get "http://example.com" '-timeout 1ms) ; send request with timeout 1ms
+(http/get "http://example.com" '-timeout "1m") ; send request with timeout 1m
+(http/get "http://example.com" '-timeout "1ms") ; send request with timeout 1ms
 ```
 
 Return header within response by option `-i`:
