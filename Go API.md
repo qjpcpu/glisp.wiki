@@ -96,11 +96,11 @@ arr, err := glisp.ListToArray(list)
 The `SexpHash` type is a Go map, but it would be to difficult to actually access the keys using the normal Go syntax. The suggested way is to use the functions `HashGet`, `HashGetDefault`, `HashSet`, and `HashDelete`. The `HashGet` and `HashGetDefault` functions retrieve a value from the hash given a key. If the key is not found, `HashGet` returns an error, whereas `HashGetDefault` returns the default value given as the third argument. The `HashSet` and `HashDelete` functions correspond to the `hset!` and `hdel!` LISP functions.
 
 ```go
-var hash SexpHash
-err := HashSet(hash, SexpStr("foo"), SexpInt(3))
-expr, err := HashGet(hash, SexpStr("foo"))
-expr, err := HashGetDefault(hash, SexpStr("bar"), SexpInt(0))
-err := HashDel(hash, SexpStr("foo"))
+hash,_ := MakeHash(nil)
+err := hash.HashSet(SexpStr("foo"), SexpInt(3))
+expr, err := hash.HashGet(SexpStr("foo"))
+expr, err := hash.HashGetDefault(SexpStr("bar"), SexpInt(0))
+err := hash.HashDel(SexpStr("foo"))
 ``` 
 
 The `SexpFunction` type is an opaque struct. The one thing you can do with
