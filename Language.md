@@ -630,12 +630,31 @@ examples
 
 * `override` override an exist function
 
+The function `override` accept two arguments:
+
+* first is the function symbol would be overrided;
+* second is the an anonymous function, which contains new logic, it's best practise to declare function signature same as old function;
+
+Besides, if you want refer the old function still, you can use the same function name to call the old implement.
+
 ```clojure
 ;; extend - operand to support array/list
-(override - (fn [f] (fn [a b]
-                        (cond (or (list? a) (array? a)) (list/complement a b) (f a b)))))
+(override - (fn [a b]
+   (cond (or (list? a) (array? a)) (list/complement a b) (- a b))))
 
 (- [1 2 3] [2 3]) ; returns [1]
+```
+
+```clojure
+;; override + with log printing
+(override + (fn [a b] 
+  (printf "before %v+%v=?\n" a b)
+  (def x (+ a b))
+  (printf "after %v+%v=%v\n" a b x)
+  x))
+; printing before 1+2=?
+; printing after 1+2=3
+; at last return 3
 ```
 
 #### Printing
