@@ -773,6 +773,34 @@ Full search syntax please referer to [qjson](https://github.com/qjpcpu/qjson)
 (json/del h "a.b") ; return {"a" {}}
 ```
 
+* The `json/q` is design for interactive json query.
+
+Default, `json/q` would display short json information:
+
+```clojure
+(json/q js)
+;; print short information
+{
+    "meta": {"view","controller"}  ;; meta is an object and contains two keys "view" and "controller"
+    "data": [<len=42>] ;; data is an array which contains 42 elements
+}
+```
+
+Add a bool flag to switch to full json information
+
+```clojure
+(json/q js true) ;; display full json with indent
+(json/q js false) ;; display full json without indent
+```
+
+Also, you can use query path:
+
+```clojure
+(json/q js "meta.view") ;; display meta.view information
+(json/q js "meta.view" true) ;; display full meta.view information with indent
+```
+
+
 ### Time Extension
 
 * `time/now` return current time
