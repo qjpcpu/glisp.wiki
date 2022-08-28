@@ -30,6 +30,7 @@ The following are different kinds of literal syntax for these atoms.
 #\; ; character ;
 #\\ ; character \
 "asdfsd" ; a string
+#`raw string` ; raw string
 asdfsd ; a symbol
 true ; the "true" boolean
 false ; the "false" boolean
