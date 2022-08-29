@@ -1052,6 +1052,8 @@ Also, you can use query path:
 (str/mask "hello" 1 -1 "*") ; returns "h****"
 ```
 
+* `str/empty?` whether string is empty
+
 ### Random Extension
 
 
