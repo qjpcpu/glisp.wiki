@@ -255,7 +255,7 @@ convert float to nearest integer
 
  * `zero?` (returns true only for 0, 0.0, and null character)
  * `null?` (returns true only for ())
- * `empty?` (returns true only for (), [], and {})
+ * `empty?` (returns true only for (), [], {} and string)
  * `list?`  (returns true for list)
  * `array?` (returns true for array)
  * `bool?` (returns true for boolean)
@@ -1051,8 +1051,6 @@ Also, you can use query path:
 ;; -1 means mask all
 (str/mask "hello" 1 -1 "*") ; returns "h****"
 ```
-
-* `str/empty?` whether string is empty
 
 ### Random Extension
 
