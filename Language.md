@@ -1052,6 +1052,12 @@ Also, you can use query path:
 (str/mask "hello" 1 -1 "*") ; returns "h****"
 ```
 
+* `str/len` return string length as utf8 `[]rune`
+
+```clojure
+(str/len "世界") ; return 2, but (len "世界") would return 6
+```
+
 ### Random Extension
 
 
