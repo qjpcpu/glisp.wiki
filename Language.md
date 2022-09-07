@@ -252,7 +252,7 @@ examples
  * `symbol?` (returns true for symbol)
  * `hash?` (returns true for hash)
  * `bytes?`(returns true for bytes)
- * `typestr` (returns symbol,string,array,bool,char,float,function,hash,int,list,bytes)
+ * `type` (returns symbol,string,array,bool,char,float,function,hash,int,list,bytes)
 
 ### Symbolic 
 
