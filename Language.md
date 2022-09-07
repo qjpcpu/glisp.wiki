@@ -205,14 +205,14 @@ examples
 
 ### Float operations
 
-* `float2str` convert float to string
+* `string` convert float to string
 
 ```clojure
-(float2str float prec) ; float2str behaves the same like str without argument prec
+(string float prec)
 ```
 
 ```clojure
-(float2str 14.285714285714286 3) ; returns 14.286
+(string 14.285714285714286 3) ; returns 14.286
 ```
 
 
@@ -224,10 +224,10 @@ examples
 (int #a) ; return 97
 ```
 
-* `char2str` convert char to string
+* `string` convert char to string
 
 ```clojure
-(char2str #a) ; return "a"
+(string #a) ; return "a"
 ```
 
 * `char` convert integer to char
@@ -422,10 +422,10 @@ characters in a string.
 
 ### Bytes Functions
 
-* `bytes2str` convert byte stream to string
+* `string` convert byte stream to string
 
 ```clojure
-(bytes2str 0B68656c6c6f) ; returns "hello"
+(string 0B68656c6c6f) ; returns "hello"
 ```
 
 * `bytes` convert string to byte stream
