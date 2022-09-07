@@ -205,13 +205,6 @@ examples
 
 ### Float operations
 
-* `float2int` convert float to integer
-
-```clojure
-(float2int 1.2) ; returns 1
-(float2int 1.9) ; returns 1
-```
-
 * `float2str` convert float to string
 
 ```clojure
@@ -222,21 +215,13 @@ examples
 (float2str 14.285714285714286 3) ; returns 14.286
 ```
 
-* `round` 
-
-convert float to nearest integer
-
-```clojure
-(round 0.5) ; returns 1
-(round 1.1) ; returns 1
-```
 
 ### Char operations
 
-* `char2int` convert char to integer
+* `int` convert char to integer
 
 ```clojure
-(char2int #a) ; return 97
+(int #a) ; return 97
 ```
 
 * `char2str` convert char to string
@@ -245,10 +230,10 @@ convert float to nearest integer
 (char2str #a) ; return "a"
 ```
 
-* `int2char` convert integer to char
+* `char` convert integer to char
 
 ```clojure
-(int2char 97) ; return #a
+(char 97) ; return #a
 ```
 
 ### Type Introspection
@@ -272,8 +257,8 @@ convert float to nearest integer
 ### Symbolic 
 
  * `gensym` (returns new anonymous symbol)
- * `str2sym` (convert string to symbol)
- * `sym2str` (convert symbol to string)
+ * `symbol` (convert string to symbol)
+ * `str` (convert symbol to string)
 
 
 ### Array Functions
@@ -412,7 +397,7 @@ characters in a string.
 
 ```clojure
 (len "abc") ; returns 3
-(len (str2bytes "abc")) ; returns 3
+(len (bytes "abc")) ; returns 3
 (len [1 2 3]) ; returns 3
 (len {'a 1}) ; returns 1
 (len '(1))  ; returns 1
@@ -443,10 +428,10 @@ characters in a string.
 (bytes2str 0B68656c6c6f) ; returns "hello"
 ```
 
-* `str2bytes` convert string to byte stream
+* `bytes` convert string to byte stream
 
 ```clojure
-(str2bytes "abc") ; returns 0B616263
+(bytes "abc") ; returns 0B616263
 ```
 
 ### String Functions
@@ -479,11 +464,11 @@ characters of a string instead of elements of a list.
 (str 1) ; returns "1"
 ```
 
-* `str2int` or `str2float` convert string to integer/float
+* `int` or `float` convert string to integer/float
 
 ```clojure
-(str2int "123") ; returns 123
-(str2float "3.14") ; returns 3.14
+(int "123") ; returns 123
+(float "3.14") ; returns 3.14
 ```
 
 ### High Order Functions
@@ -699,6 +684,24 @@ examples
 (bit-or 3 1) ; return 3
 (bit-xor 3 1) ; returns 2
 (bit-not 2) ; returns -3
+```
+
+#### Float operations
+
+* `round` 
+
+convert float to nearest integer
+
+```clojure
+(round 0.5) ; returns 1
+(round 1.1) ; returns 1
+```
+
+* `floor` and `ceil`
+
+```clojure
+(floor 1.1) ; return 1
+(ceil 1.1) ; return 2
 ```
 
 ### JSON Extension
