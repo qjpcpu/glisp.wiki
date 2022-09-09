@@ -1192,3 +1192,22 @@ The function `http/curl` share same flags with `http/METHOD` functions:
 (http/curl -H "header1:value1" "http://example.com") ; send request with custom header
 ```
 
+
+## repl
+
+Start repl by `cd /repl/glisp && go run main.go`
+
+### query documentation
+
+* `doc` show function documentation.
+
+```clojure
+(doc map)
+
+Usage: (map f coll)
+
+Returns a sequence consisting of the result of applying f to
+the set of first items of each coll, followed by applying f to the
+set of second items in each coll, until any one of the colls is
+exhausted. coll can be array or list.
+```
