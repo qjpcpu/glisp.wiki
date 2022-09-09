@@ -1193,9 +1193,9 @@ The function `http/curl` share same flags with `http/METHOD` functions:
 ```
 
 
-## repl
+## REPL
 
-Start repl by `cd /repl/glisp && go run main.go`
+Start repl by `cd ./repl/glisp && go run main.go`
 
 ### query documentation
 
