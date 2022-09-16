@@ -530,6 +530,15 @@ characters of a string instead of elements of a list.
 (assert (> 1 2)) ;; throw exception
 ```
 
+`assert` can accept an additional argument as error message.
+
+```clojure
+(assert (> 1 2) "1>2 would always false")
+;; well, dynamic error message is also ok.
+(assert (> 1 2) ((fn [a] (sprintf "%v would always false" a)) "1>2"))
+```
+
+
 ## Extensions
 
 ### Core Extension
@@ -1117,10 +1126,17 @@ Also, you can use query path:
 (os/remove-file "file.txt") ; delete file file.txt
 ```
 
-* `os/exec` execute system command
+* `os/exec!` execute system command
 
 ```clojure
-(os/exec "echo -n hello world") ; return "hello world"
+(os/exec! "echo -n hello world") ; return "hello world"
+```
+
+* `os/exec` execute system command, return conscell `(exit_code . result)`
+
+```clojure
+(os/exec "echo hello") ; return (0 . "hello")
+(os/exec "cat missing-file") ; return (1 . "cat: missing-file: No such file or directory")
 ```
 
 ### HTTP Extension
