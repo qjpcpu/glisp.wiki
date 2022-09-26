@@ -760,6 +760,7 @@ mapping rules:
 ```clojure
 (json/stringify {'a 1 'b 2}) ; returns {"a":1,"b":2}
 (json/parse "{\"a\":1,\"b\":2}") ; returns hash {"a" 1 "b" 2}
+(json/parse "[1" [])  ; return default value if json string is invalid
 ```
 
 
@@ -768,6 +769,12 @@ mapping rules:
 ```clojure
 (def h {"a" {"b" 1}})
 (json/query h "a.b") ; return 1
+```
+
+`json/query` can accept an additional default value.
+
+```clojure
+(json/query {} "a" 1) ; return 1
 ```
 
 Full search syntax please referer to [qjson](https://github.com/qjpcpu/qjson)
