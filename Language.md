@@ -239,7 +239,7 @@ examples
 ### Type Introspection
 
  * `zero?` (returns true only for 0, 0.0, and null character)
- * `null?` (returns true only for ())
+ * `nil?` (returns true only for ())
  * `empty?` (returns true only for (), [], {} and string)
  * `list?`  (returns true for list)
  * `array?` (returns true for array)
@@ -752,7 +752,7 @@ mapping rules:
 | integer  | integer |
 | float | float |
 | string | string |
-| null | () |
+| null | nil |
 | array | array |
 | object | hash |
 | bool | bool |
