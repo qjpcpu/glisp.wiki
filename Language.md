@@ -1186,6 +1186,12 @@ Return header within response by option `-i`:
 ;; {"message":"pong"}
 ```
 
+Debug with option `-v`:
+
+```clojure
+(http/get "http://example.com" '-v)
+```
+
 Auto send json request if payload is `hash/array/list`:
 
 
