@@ -528,15 +528,19 @@ characters of a string instead of elements of a list.
 
 * `compose` multiple functions
 
+Composes its arguments into a single composite function. All its arguments are assumed to designate functions which take one argument and return one argument.
+
+((compose f g) 42) is equivalent to (f (g 42)). Composition is right-associative.
+
 ```clojure
 (map
     (compose
-      ;; add 1 to every integer
-      (fn [a] (+ a 1))
-      ;; convert integer to string
-      str
       ;; append char ! to string
       (fn [a] (append a #!))
+      ;; convert integer to string
+      str
+      ;; add 1 to every integer
+      (fn [a] (+ a 1))
       )
     [100 200 300 400])
 ; returns ["101!" "201!" "301!" "401!"]
