@@ -87,12 +87,34 @@ interpreted literally. This is useful for declaring symbols and lists.
 'a-symbol
 ```
 
-## Functions
+## Functions & Lambda
 
 An anonymous function can be declared in GLISP like so
 
 ```clojure
 (fn [a b] (+ a b))
+```
+
+There is a shorter form for the fn anonymous function syntax implemented in the glisp reader: `#()`. This syntax omits the parameter list and names parameters based on their position.
+
+* `%` is used for a single parameter
+
+* `%1`, `%2`, `%3`, etc are used for multiple parameters
+
+* `%N` means total argument count
+
+```clojure
+#(any-function %1 %2)
+```
+
+```clojure
+;; Equivalent to: (fn [x] (+ 6 x))
+#(+ 6 %)
+
+;; Equivalent to: (fn [x y] (+ x y))
+#(+ %1 %2)
+
+#(println %N) ;; print total argument count
 ```
 
 A function can be declared with a name using `defn`.
@@ -651,6 +673,37 @@ Besides, if you want refer the old function still, you can use the same function
 ; printing after 1+2=3
 ; at last return 3
 ```
+
+* `->` thread first
+
+```clojure
+(-> x & forms)
+```
+
+Threads the expr through the forms. Inserts x as the
+second item in the first form. If there are more forms, inserts the first form as the
+second item in second form, etc.
+
+```clojure
+(-> "INIT" (concat "1") (concat "2") (concat "3")) ;; return "INIT123"
+```
+
+* `->>` thread last
+
+```clojure
+(->> x & forms)
+```
+
+```clojure
+(->> ["1 2 3" "4 5 6"]
+     (flatmap #(str/split % " "))
+     (map int)
+     (filter #(not= 2 %))) ;; returns [1 3 4 5 6]
+```
+
+Threads the expr through the forms. Inserts x as the
+last item in the first form. If there are more forms, inserts the first form as the
+last item in second form, etc.
 
 #### Printing
 
