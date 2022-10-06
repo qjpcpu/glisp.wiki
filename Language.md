@@ -495,7 +495,7 @@ characters of a string instead of elements of a list.
 
 ### High Order Functions
 
-* `map` apply a function to each element of list/array
+* `map` apply a function to each element of list/array/hash
 
 ```clojure
 ;;; add3 is a function (fn [a] (+ 3 a))
@@ -515,7 +515,8 @@ characters of a string instead of elements of a list.
 ```clojure
 (foldl + 0 [1 2 3 4]) ; returns the sum of [1 2 3 4], which is 10
 (foldl * 1 [1 2 3 4]) ; returns the product of [1 2 3 4], which is 24
-(foldl (fn [k v acc] (+ acc v)) 0 {'a 1 'b 2}) ; returns 3
+;; the first argument of foldl function is k-v conscell for hash
+(foldl (fn [kv acc] (+ acc (cdr kv))) 0 {'a 1 'b 2}) ; returns 3
 ```
 
 * `filter` filter a list or array or hash by function
@@ -523,7 +524,7 @@ characters of a string instead of elements of a list.
 ```clojure
 (defn even? [a] (= 0 (mod a 2)))
 (filter even? [1 2 3 4]) ; return even numbers
-(filter (fn [k v] (even? v)) {'a 1 'b 2}) ; returns {'b 2}
+(filter (fn [kv] (even? (cdr kv))) {'a 1 'b 2}) ; returns {'b 2}
 ```
 
 * `compose` multiple functions
@@ -1277,6 +1278,102 @@ The function `http/curl` share same flags with `http/METHOD` functions:
 ```clojure
 (http/curl -H "header1:value1" "http://example.com") ; send request with custom header
 ```
+
+### Stream Extension
+
+* `streamable?`
+
+```clojure
+Usage: (streamable? x)
+```
+
+Return true if x implement Iterable interface.
+
+```go
+type Iterable interface {
+        glisp.Sexp
+        Next() (glisp.Sexp, bool)
+}
+```
+
+Besides, builtin types string/array/bytes/list/hash are streamable.
+
+* `stream?`
+
+```clojure
+Usage: (stream? x)
+```
+
+Return true if x implement iStream interface.
+
+```go
+type iStream interface {
+        glisp.Sexp
+        Next(*glisp.Environment) (glisp.Sexp, bool, error)
+}
+```
+
+* `stream`
+
+```clojure
+Usage: (stream x)
+```
+
+Transform x to a stream. This function can convert builtin types string/array/bytes/list/hash or any Iterable object to a stream.
+
+* `map`, `flatmap`, `filter`, `flatten`, `foldl`
+
+These functions can also work on a stream.
+
+* `take`
+
+```clojure
+Usage: (take n stream)
+```
+
+Take first n elements of the stream.
+
+```clojure
+(take f stream)
+```
+
+Take first x elements of the stream until f(elem) return false.
+
+* `drop`
+
+```clojure
+Usage: (drop n stream)
+```
+
+Drop first n elements of the stream.
+
+```clojure
+(drop f stream)
+```
+
+Drop first x elements of the stream until f(elem) return false.
+
+* `range`
+
+```clojure
+Usage: (range)
+(range end)
+(range start end)
+(range start end step)
+```
+
+Returns a lazy seq of nums from start (inclusive) to end
+(exclusive), by step, where start defaults to 0, step to 1, and end to
+infinity. When step is equal to 0, returns an infinite sequence of
+start. When start is equal to end, returns empty list.
+
+* `realize`
+
+```clojure
+Usage: (realize stream)
+```
+
+Return real list of the stream.
 
 
 ## REPL
