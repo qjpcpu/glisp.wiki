@@ -1375,6 +1375,25 @@ Usage: (realize stream)
 
 Return real list of the stream.
 
+* `partition`
+
+```clojure
+Usage: (partition n stream)
+```
+
+Partition stream into groups stream, every group size is n.
+
+```clojure
+(partition f stream)
+```
+
+Partition stream into groups stream by function f, exclude separator.
+
+```clojure
+(partition f separator_on_head stream)
+```
+
+Partition stream into groups stream by function f, include separator on head or tail.
 
 ## REPL
 
