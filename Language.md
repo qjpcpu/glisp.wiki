@@ -1304,14 +1304,7 @@ Besides, builtin types string/array/bytes/list/hash are streamable.
 Usage: (stream? x)
 ```
 
-Return true if x implement iStream interface.
-
-```go
-type iStream interface {
-        glisp.Sexp
-        Next(*glisp.Environment) (glisp.Sexp, bool, error)
-}
-```
+Return true if x is a stream.
 
 * `stream`
 
