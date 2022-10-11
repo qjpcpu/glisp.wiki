@@ -200,8 +200,7 @@ sub-expressions are "truthy", the last sub-expression is returned. The `or`
 expression is the opposite, returning the first "truthy" expression or the
 last expression.
 
-The boolean `false`, the null value (empty list), the integer 0, the empty string/bytes, and the null
-character are considered "falsy". All other values are considered "truthy".
+The boolean `false`, the `nil` value (empty list) are considered "falsy". All other values are considered "truthy".
 
 ## Sequencing
 
