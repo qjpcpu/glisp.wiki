@@ -1387,6 +1387,26 @@ Partition stream into groups stream by function f, exclude separator.
 
 Partition stream into groups stream by function f, include separator on head or tail.
 
+* `zip`
+
+```clojure
+Usage: (zip stream1 stream2 ...)
+```
+
+Compose multiple stream to one, and every element of new stream is a list composite by stream-x's element.
+
+* `index-of`
+
+```clojure
+Usage: (index-of f x)
+Find index of x by f, return -1 if not found.
+f can be a predicate function or a constant literal,
+x can be stream or list or array.
+e.g.
+(index-of "lisp" ["go" "lisp"]) ; return 1
+(index-of #(= % "lisp") ["go" "lisp"]) ; return 1
+```
+
 ## REPL
 
 Start repl by `cd ./repl/glisp && go run main.go`
