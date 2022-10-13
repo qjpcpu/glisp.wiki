@@ -709,6 +709,25 @@ Threads the expr through the forms. Inserts x as the
 last item in the first form. If there are more forms, inserts the first form as the
 last item in second form, etc.
 
+* `some->`
+
+```clojure
+(some-> expr & forms)
+```
+
+When expr is not nil, threads it into the first form (via ->),
+and when that result is not nil, through the next etc
+
+* `some->>`
+
+```clojure
+(some->> expr & forms)
+```
+
+When expr is not nil, threads it into the first form (via ->>),
+and when that result is not nil, through the next etc
+
+
 #### Printing
 
  * `println` like golang's `fmt.Println`
