@@ -918,13 +918,13 @@ Also, you can use query path:
 * `time/parse` parse string/timestamp to time
 
 ```clojure
-(time/parse 1656988237) ;; parse time by unix timestamp
-(time/parse 1656988237000 'timestamp-ms) ;; parse time by unix timestamp milli
-(time/parse 1656988237000 'timestamp-micro) ;; parse time by unix timestamp micro seconds
-(time/parse 1656988237000 'timestamp-nano) ;; parse time by unix timestamp nano seconds
-(time/parse "2015-02-23 23:54:55") ;; parse time by value, use default layout 2006-01-02 15:04:05
-(time/parse "2006-Jan-02" "2014-Feb-04") ;; parse time by layout and value
-(time/parse "2006-Jan-02" "2014-Feb-04" "Asia/Shanghai") ;; parse time by layout and value and location
+(time/parse 1655967400280) => parse unix timestamp to Time
+(time/parse 1655967400280000 'timestamp-ms) => parse unix milli timestamp to Time
+(time/parse 1655967400280000 'timestamp-micro) => parse unix micro timestamp to Time
+(time/parse 1655967400280000 'timestamp-nano) => parse unix nano timestamp to Time
+(time/parse "2015-02-23 23:54:55") => parse time by value, try with layout 2006-01-02 15:04:05 or  2006-01-02T15:04:05Z07:00
+(time/parse "2014-Feb-04" "2006-Jan-02") => parse time by value and layout
+(time/parse "2014-Feb-04" "2006-Jan-02" "Asia/Shanghai") => parse time by value and layout and location
 ```
 
 * `time/add-date` add year+month+day to time
