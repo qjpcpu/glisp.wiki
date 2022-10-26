@@ -735,6 +735,135 @@ and when that result is not nil, through the next etc
  * `printf` like golang's `fmt.Printf`
 
 
+#### Stream
+
+* `streamable?`
+
+```clojure
+Usage: (streamable? x)
+```
+
+Return true if x implement Iterable interface.
+
+```go
+type Iterable interface {
+        glisp.Sexp
+        Next() (glisp.Sexp, bool)
+}
+```
+
+Besides, builtin types string/array/bytes/list/hash are streamable.
+
+* `stream?`
+
+```clojure
+Usage: (stream? x)
+```
+
+Return true if x is a stream.
+
+* `stream`
+
+```clojure
+Usage: (stream x)
+```
+
+Transform x to a stream. This function can convert builtin types string/array/bytes/list/hash or any Iterable object to a stream.
+
+* `map`, `flatmap`, `filter`, `flatten`, `foldl`
+
+These functions can also work on a stream.
+
+* `take`
+
+```clojure
+Usage: (take n stream)
+```
+
+Take first n elements of the stream.
+
+```clojure
+(take f stream)
+```
+
+Take first x elements of the stream until f(elem) return false.
+
+* `drop`
+
+```clojure
+Usage: (drop n stream)
+```
+
+Drop first n elements of the stream.
+
+```clojure
+(drop f stream)
+```
+
+Drop first x elements of the stream until f(elem) return false.
+
+* `range`
+
+```clojure
+Usage: (range)
+(range end)
+(range start end)
+(range start end step)
+```
+
+Returns a lazy seq of nums from start (inclusive) to end
+(exclusive), by step, where start defaults to 0, step to 1, and end to
+infinity. When step is equal to 0, returns an infinite sequence of
+start. When start is equal to end, returns empty list.
+
+* `realize`
+
+```clojure
+Usage: (realize stream)
+```
+
+Return real list of the stream.
+
+* `partition`
+
+```clojure
+Usage: (partition n stream)
+```
+
+Partition stream into groups stream, every group size is n.
+
+```clojure
+(partition f stream)
+```
+
+Partition stream into groups stream by function f, exclude separator.
+
+```clojure
+(partition f separator_on_head stream)
+```
+
+Partition stream into groups stream by function f, include separator on head or tail.
+
+* `zip`
+
+```clojure
+Usage: (zip stream1 stream2 ...)
+```
+
+Compose multiple stream to one, and every element of new stream is a list composite by stream-x's element.
+
+* `index-of`
+
+```clojure
+Usage: (index-of f x)
+Find index of x by f, return -1 if not found.
+f can be a predicate function or a constant literal,
+x can be stream or list or array.
+e.g.
+(index-of "lisp" ["go" "lisp"]) ; return 1
+(index-of #(= % "lisp") ["go" "lisp"]) ; return 1
+```
+
 ### Math Extension
 
 #### Bitwise operations
@@ -1295,135 +1424,6 @@ The function `http/curl` share same flags with `http/METHOD` functions:
 
 ```clojure
 (http/curl -H "header1:value1" "http://example.com") ; send request with custom header
-```
-
-### Stream Extension
-
-* `streamable?`
-
-```clojure
-Usage: (streamable? x)
-```
-
-Return true if x implement Iterable interface.
-
-```go
-type Iterable interface {
-        glisp.Sexp
-        Next() (glisp.Sexp, bool)
-}
-```
-
-Besides, builtin types string/array/bytes/list/hash are streamable.
-
-* `stream?`
-
-```clojure
-Usage: (stream? x)
-```
-
-Return true if x is a stream.
-
-* `stream`
-
-```clojure
-Usage: (stream x)
-```
-
-Transform x to a stream. This function can convert builtin types string/array/bytes/list/hash or any Iterable object to a stream.
-
-* `map`, `flatmap`, `filter`, `flatten`, `foldl`
-
-These functions can also work on a stream.
-
-* `take`
-
-```clojure
-Usage: (take n stream)
-```
-
-Take first n elements of the stream.
-
-```clojure
-(take f stream)
-```
-
-Take first x elements of the stream until f(elem) return false.
-
-* `drop`
-
-```clojure
-Usage: (drop n stream)
-```
-
-Drop first n elements of the stream.
-
-```clojure
-(drop f stream)
-```
-
-Drop first x elements of the stream until f(elem) return false.
-
-* `range`
-
-```clojure
-Usage: (range)
-(range end)
-(range start end)
-(range start end step)
-```
-
-Returns a lazy seq of nums from start (inclusive) to end
-(exclusive), by step, where start defaults to 0, step to 1, and end to
-infinity. When step is equal to 0, returns an infinite sequence of
-start. When start is equal to end, returns empty list.
-
-* `realize`
-
-```clojure
-Usage: (realize stream)
-```
-
-Return real list of the stream.
-
-* `partition`
-
-```clojure
-Usage: (partition n stream)
-```
-
-Partition stream into groups stream, every group size is n.
-
-```clojure
-(partition f stream)
-```
-
-Partition stream into groups stream by function f, exclude separator.
-
-```clojure
-(partition f separator_on_head stream)
-```
-
-Partition stream into groups stream by function f, include separator on head or tail.
-
-* `zip`
-
-```clojure
-Usage: (zip stream1 stream2 ...)
-```
-
-Compose multiple stream to one, and every element of new stream is a list composite by stream-x's element.
-
-* `index-of`
-
-```clojure
-Usage: (index-of f x)
-Find index of x by f, return -1 if not found.
-f can be a predicate function or a constant literal,
-x can be stream or list or array.
-e.g.
-(index-of "lisp" ["go" "lisp"]) ; return 1
-(index-of #(= % "lisp") ["go" "lisp"]) ; return 1
 ```
 
 ## REPL
