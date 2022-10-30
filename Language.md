@@ -1362,27 +1362,27 @@ Also, you can use query path:
 Send request with payload by option `-d`, the payload data can be `string/bytes/hash/list/array`:
 
 ```clojure
-(http/post "http://example.com" '-d "body-string")
+(http/post "http://example.com" -d "body-string")
 ```
 
 Send request with custom header `-H`:
 
 ```clojure
-(http/post "http://example.com" '-d "{\"key\":100}" '-H "content-type:application/json")
+(http/post "http://example.com" -d "{\"key\":100}" '-H "content-type:application/json")
 ```
 
 Send request with timeout `-timeout`:
 
 ```clojure
-(http/get "http://example.com" '-timeout 1) ; send request with timeout 1s
-(http/get "http://example.com" '-timeout "1m") ; send request with timeout 1m
-(http/get "http://example.com" '-timeout "1ms") ; send request with timeout 1ms
+(http/get "http://example.com" -timeout 1) ; send request with timeout 1s
+(http/get "http://example.com" -timeout "1m") ; send request with timeout 1m
+(http/get "http://example.com" -timeout "1ms") ; send request with timeout 1ms
 ```
 
 Return header within response by option `-i`:
 
 ```clojure
-(http/get "http://example.com" '-i) ; return headers within response
+(http/get "http://example.com" -i) ; return headers within response
 ;; HTTP/1.1 200 OK
 ;; Content-Type: application/json; charset=utf-8
 ;; Date: Fri, 19 Aug 2022 12:29:04 GMT
@@ -1394,7 +1394,7 @@ Return header within response by option `-i`:
 Debug with option `-v`:
 
 ```clojure
-(http/get "http://example.com" '-v)
+(http/get "http://example.com" -v)
 ```
 
 Auto send json request if payload is `hash/array/list`:
@@ -1413,7 +1413,7 @@ These `http/METHOD` functions don't return http status code to user, so here's `
 
 ```clojure
 (http/curl "http://example.com") ; return (200 . BODY_BYTES)
-(http/curl '-X "POST" "http://example.com" '-d "payload") ; send a post request
+(http/curl -X "POST" "http://example.com" -d "payload") ; send a post request
 ;; get response status code
 (car (http/curl "http://example.com")) ; return 200
 ;; get response body
