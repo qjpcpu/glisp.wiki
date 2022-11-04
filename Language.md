@@ -728,6 +728,28 @@ When expr is not nil, threads it into the first form (via ->>),
 and when that result is not nil, through the next etc
 
 
+* `union` union set a and b
+
+```clojure
+(union ["a"] ["b" "c"]) ; returns ["a" "b" "c"]
+(union '("a") '("b" "c")) ; returns '("a" "b" "c")
+```
+
+* `list/intersect` set a and b's intersection
+
+```clojure
+(list/intersect ["a" "b"] ["b" "c"]) ; returns ["b"]
+(list/intersect '("a" "b") '("b" "c")) ; returns '("b")
+```
+
+* `uniq` filter out repeated elements
+
+```clojure
+(uniq ["a" "a" "b"]) ; returns ["a" "b"]
+(uniq '("a" "a" "b")) ; returns '("a" "b")
+```
+
+
 #### Printing
 
  * `println` like golang's `fmt.Println`
@@ -1298,28 +1320,6 @@ Also, you can use query path:
 (randf) ; return float in [0,1)
 ```
 
-### Container Extension
-
-* `list/union` union set a and b
-
-```clojure
-(list/union ["a"] ["b" "c"]) ; returns ["a" "b" "c"]
-(list/union '("a") '("b" "c")) ; returns '("a" "b" "c")
-```
-
-* `list/intersect` set a and b's intersection
-
-```clojure
-(list/intersect ["a" "b"] ["b" "c"]) ; returns ["b"]
-(list/intersect '("a" "b") '("b" "c")) ; returns '("b")
-```
-
-* `list/uniq` filter out repeated elements
-
-```clojure
-(list/uniq ["a" "a" "b"]) ; returns ["a" "b"]
-(list/uniq '("a" "a" "b")) ; returns '("a" "b")
-```
 
 ### OS Extension
 
