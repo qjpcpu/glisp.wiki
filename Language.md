@@ -150,6 +150,8 @@ once, so you will not be able to access earlier bindings in later bindings.
 The `let*` form creates bindings one by one, so each binding can access
 bindings declared before it.
 
+While `def` is the workhorse, sometimes `set!` is needed. `set!` is more powerful and thus more dangerous; it can modify non-local variables. Like def expression `(set! x 10)` will update the value of x with 10 if x is already defined in the current scope, and define a new binding if there is no x anywhere on the stack. However, if x is not found in the current scope, we will search up the scope stack for an earlier binding to x. If x is indeed found up the stack, the value of x in that higher scope will be updated to 10. If no binding is found, a local one is created. The non-local update of `set!` is essential is some cases, but should be used with care.
+
 ## Calling functions
 
 Functions can be called in the regular way.
