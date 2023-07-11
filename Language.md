@@ -481,10 +481,10 @@ characters of a string instead of elements of a list.
 (slice "abcd" 1) ; returns "bcd"
 ```
 
-* `str` show s-expr form of anything
+* `sexp-str` show s-expr form of anything
 
 ```clojure
-(str 1) ; returns "1"
+(sexp-str 1) ; returns "1"
 ```
 
 * `int` or `float` convert string to integer/float
